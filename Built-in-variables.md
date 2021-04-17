@@ -40,7 +40,9 @@ The time attributes of a file can be used in the replacement string. F2 provides
 - `mtime`: The last time the contents of the file was modified.
 - `now`: The current time.
 
-The above variables must be combined with any of the following date tokens:
+The above variables must be combined with a date token (seen below)
+
+### Date tokens
 
 | Token  |  Explanation | Output |
 | ------------- | ------------- | ------------- |
