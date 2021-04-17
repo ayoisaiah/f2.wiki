@@ -9,6 +9,7 @@ These variables help you access the original filename before replacement. They c
 - `{{ext}}`: the file extension (including the `.`).
 
 **Example**
+
 Assuming the following directory structure:
 
 ```bash
