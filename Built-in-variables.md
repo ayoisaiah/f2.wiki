@@ -23,7 +23,7 @@ house-chores/
 A renaming operation may be performed by prefixing the directory's name into the new names:
 
 ```bash
-$ f2 -r "{{p}}_{{f}}{{ext}}"
+$ f2 -r '{{p}}_{{f}}{{ext}}'
 +-------------+--------------------------+--------+
 |    INPUT    |          OUTPUT          | STATUS |
 +-------------+--------------------------+--------+
@@ -110,7 +110,7 @@ Currently supported variables:
 It might be handy to utilise exif variables when organising your photography collection:
 
 ```bash
-$ f2 -r "{{exif.model}}_{{exif.fl}}_{{exif.et}}_{{exif.wh}}_{{f}}{{ext}}"
+$ f2 -r '{{exif.model}}_{{exif.fl}}_{{exif.et}}_{{exif.wh}}_{{f}}{{ext}}'
 +-----------------+-------------------------------------------------------------+--------+
 |      INPUT      |                           OUTPUT                            | STATUS |
 +-----------------+-------------------------------------------------------------+--------+
