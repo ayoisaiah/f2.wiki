@@ -70,7 +70,9 @@ The above variables must be combined with a date token (seen below)
 | A | AM PM | AM PM |
 | a | am pm | am pm |
 
-**Example**
+### Example
+
+The last modified time of each file is being used in the new name. Notice how the date tokens helps with formatting the output:
 
 ```bash
 $ f2 -f 'screenshot' -r '{{mtime.MMM}}-{{mtime.DD}}-{{mtime.YYYY}}-screenshot'
@@ -84,16 +86,9 @@ $ f2 -f 'screenshot' -r '{{mtime.MMM}}-{{mtime.DD}}-{{mtime.YYYY}}-screenshot'
 
 ## Exif variables
 
-**Important**: this feature only works for JPEG, DNG, and most other RAW
-image formats (CR2, NEF, RAF, ARW, e.t.c.). HEIC/HEIF is not supported at the
-moment.
+Note that exif attributes only work for image files such as JPEG, DNG, and most other RAW image formats (CR2, NEF, RAF, ARW, e.t.c.). HEIC/HEIF format is not supported at the moment.
 
-The exif attributes of an image file can be used in its replacement string. F2
-provides variables that enable you to access the ISO, width, height, created
-date, aperture, model, make, dimensions, focal length and exposure time for
-images. Each variable can be used like this: `{{exif.<var>}}` as in
-`{{exif.iso}}`. If an exif attribute is not present in the image file, the
-corresponding variable will be replaced with an empty string.
+The exif attributes of an image file can be used in its replacement string. F2 provides variables that enable you to access the ISO, width, height, created date, aperture, model, make, dimensions, focal length and exposure time for images. Each variable can be used like this: `{{exif.<var>}}` or `{{x.<var>}}` as in `{{exif.iso}}` or `{{x.make}}`. If an exif attribute is not present in the image file, the corresponding variable will be replaced with an empty string.
 
 Currently supported variables:
 
@@ -110,15 +105,19 @@ Currently supported variables:
 - `dt`: The image creation date. This must be combined with a date token
 (e.g `{{exif.dt.YYYY}}`).
 
-**Example**
+### Example
+
+It might be handy to utilise exif variables when organising your photography collection:
 
 ```bash
-f2 -f "proraw.dng" -r "{{exif.model}}_{{exif.fl}}_{{exif.et}}_{{exif.wh}}_{{f}}{{ext}}"
-+------------+-----------------------------------------------------+--------+
-|   INPUT    |                       OUTPUT                        | STATUS |
-+------------+-----------------------------------------------------+--------+
-| proraw.dng | iPhone 12 Pro Max_5.1mm_1_121s_4032x3024_proraw.dng | ok     |
-+------------+-----------------------------------------------------+--------+
+$ f2 -r "{{exif.model}}_{{exif.fl}}_{{exif.et}}_{{exif.wh}}_{{f}}{{ext}}"
++-----------------+-------------------------------------------------------------+--------+
+|      INPUT      |                           OUTPUT                            | STATUS |
++-----------------+-------------------------------------------------------------+--------+
+| bike.jpeg       | SM-G975F_4.32mm_1_100s_4032x3024_bike.jpeg                  | ok     |
+| proraw.dng      | iPhone 12 Pro Max_5.1mm_1_121s_4032x3024_proraw.dng         | ok     |
+| tractor-raw.cr2 | Canon EOS 5D Mark III_24mm_1_125s_5760x3840_tractor-raw.cr2 | ok     |
++-----------------+-------------------------------------------------------------+--------+
 ```
 
 *More variables coming soon*
