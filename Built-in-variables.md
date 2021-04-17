@@ -8,7 +8,7 @@ These variables help you access the original filename before replacement. They c
 - `{{p}}`: the parent directory name.
 - `{{ext}}`: the file extension (including the `.`).
 
-**Example**
+### Example
 
 Assuming the following directory structure:
 
