@@ -1,33 +1,36 @@
-The replacement string can contain several variables will be replaced with their corresponding value.
+F2 provides several built-in several variables that can be utilised in the replacement string.
 
 ## File name and extension
 
-- `{{f}}` is the original filename (excluding the extension)
-- `{{p}}` is the parent directory name
-- `{{ext}}` is the file extension
+These variables help you access the original filename before replacement. They can come in handy if you want to add a prefix or a suffix to a set of files.
 
-This is helpful if you want to add a prefix or a suffix to a set of files:
+- `{{f}}`: the original filename (excluding the extension).
+- `{{p}}`: the parent directory name.
+- `{{ext}}`: the file extension (including the `.`).
+
+**Example**
+Assuming the following directory structure:
 
 ```bash
-$ f2 -r '{{f}}_journal{{ext}}' # suffix
-+-------------------+---------------------------+--------+
-|       INPUT       |          OUTPUT           | STATUS |
-+-------------------+---------------------------+--------+
-| 2021-02-20.md     | 2021-02-20_journal.md     | ok     |
-| 2021-02-21.md     | 2021-02-21_journal.md     | ok     |
-| 2021-02-22.md     | 2021-02-22_journal.md     | ok     |
-+-------------------+---------------------------+--------+
+house-chores/
+├── cleaning.md
+├── laundry.md
+├── mowing.md
+└── washing.md
 ```
 
+A renaming operation may be performed by prefixing the directory's name into the new names:
+
 ```bash
-$ f2 -r 'journal_{{f}}{{ext}}' # prefix
-+-------------------+---------------------------+--------+
-|       INPUT       |          OUTPUT           | STATUS |
-+-------------------+---------------------------+--------+
-| 2021-02-20.md     | journal_2021-02-20.md     | ok     |
-| 2021-02-21.md     | journal_2021-02-21.md     | ok     |
-| 2021-02-22.md     | journal_2021-02-22.md     | ok     |
-+-------------------+---------------------------+--------+
+$ f2 -r "{{p}}_{{f}}{{ext}}"
++-------------+--------------------------+--------+
+|    INPUT    |          OUTPUT          | STATUS |
++-------------+--------------------------+--------+
+| cleaning.md | house-chores_cleaning.md | ok     |
+| laundry.md  | house-chores_laundry.md  | ok     |
+| mowing.md   | house-chores_mowing.md   | ok     |
+| washing.md  | house-chores_washing.md  | ok     |
++-------------+--------------------------+--------+
 ```
 
 ## Date variables
