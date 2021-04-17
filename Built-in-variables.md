@@ -120,4 +120,42 @@ $ f2 -r "{{exif.model}}_{{exif.fl}}_{{exif.et}}_{{exif.wh}}_{{f}}{{ext}}"
 +-----------------+-------------------------------------------------------------+--------+
 ```
 
-*More variables coming soon*
+## ID3 variables
+
+ID3 attributes from audio formats such as MP3, FLAC, OGG, M4A, ACC e.t.c can be accessed via the following ID3 variables:
+
+- `title`: The title of the track.
+- `artist`: The track artist.
+- `album_artist`: The album artist.
+- `album`: The album name.
+- `format`: The file format (e.g VORBIS, ID3v2.3).
+- `type`: The file type (e.g MP3, OGG, FLAC).
+- `year`: The release year.
+- `track`: The track number.
+- `total_tracks`: The total number of tracks in the album.
+- `disc`: The disc number.
+- `total_discs`: The total number of discs in the album.
+
+Utilising each variable is as simple inserting the `{{id3.<var>}}` in the replacement string. Here's an example that uses ID3 attributes to organise the tracks in [Blurryface](https://en.wikipedia.org/wiki/Blurryface) into the following directory structure `artist\album\title`:
+
+```bash
+$ f2 -f '(\d+).*' -r '{{id3.artist}}/{{id3.album}}/$1 {{id3.title}}{{ext}}'
++--------------------------------------+-------------------------------------------------------------------+--------+
+|                INPUT                 |                              OUTPUT                               | STATUS |
++--------------------------------------+-------------------------------------------------------------------+--------+
+| 01 Heavydirtysoul.m4a                | twenty one pilots/Blurryface/01 Heavydirtysoul.m4a                | ok     |
+| 02 Stressed Out.m4a                  | twenty one pilots/Blurryface/02 Stressed Out.m4a                  | ok     |
+| 03 Ride.m4a                          | twenty one pilots/Blurryface/03 Ride.m4a                          | ok     |
+| 04 Fairly Local.m4a                  | twenty one pilots/Blurryface/04 Fairly Local.m4a                  | ok     |
+| 05 Tear In My Heart.m4a              | twenty one pilots/Blurryface/05 Tear in My Heart.m4a              | ok     |
+| 06 Lane Boy.m4a                      | twenty one pilots/Blurryface/06 Lane Boy.m4a                      | ok     |
+| 07 The Judge.m4a                     | twenty one pilots/Blurryface/07 The Judge.m4a                     | ok     |
+| 08 Doubt.m4a                         | twenty one pilots/Blurryface/08 Doubt.m4a                         | ok     |
+| 09 Polarize.m4a                      | twenty one pilots/Blurryface/09 Polarize.m4a                      | ok     |
+| 10 We Don't Believe What's On TV.m4a | twenty one pilots/Blurryface/10 We Don't Believe What's on TV.m4a | ok     |
+| 11 Message Man.m4a                   | twenty one pilots/Blurryface/11 Message Man.m4a                   | ok     |
+| 12 Hometown.m4a                      | twenty one pilots/Blurryface/12 Hometown.m4a                      | ok     |
+| 13 Not Today.m4a                     | twenty one pilots/Blurryface/13 Not Today.m4a                     | ok     |
+| 14 Goner.m4a                         | twenty one pilots/Blurryface/14 Goner.m4a                         | ok     |
++--------------------------------------+-------------------------------------------------------------------+--------+
+```
