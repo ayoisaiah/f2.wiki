@@ -139,13 +139,3 @@ The `-F` flag will strip characters from the end of the destination path until i
 ## Renaming directories
 
 When you rename a directory and some or all of its contents in a single run, F2 organises the renaming operation so that the contents are renamed first before the directory itself to avoid errors. This process is automatic so you don't need to worry about it.
-
----
-
-Despite these checks, the renaming operation may still fail for the following reasons:
-
-* The file is being used by another program
-* The source file does not exist due to it being moved or changed in another program
-* Insufficient permissions
-
-If you encounter an error that is not due to any of the above, please [create an issue](https://github.com/ayoisaiah/f2/issues/new) so that it may be addressed.
