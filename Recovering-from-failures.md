@@ -73,8 +73,7 @@ $ tree
 └── unsplash-image-013.jpeg
 ```
 
-Let's assume that you don't like the fact that some files were renamed while others were not, you can revert the operation using the JSON file (`.f2_2021-04-24T16-00-37PM.json`) that was outputted in the previous command. Here's how:
-
+Assuming you don't like the fact that some files were renamed while others were not, you can revert the operation using the JSON file (`.f2_2021-04-24T16-00-37PM.json`) that was outputted in the previous command. Here's how:
 
 ```bash
 $ f2 -u .f2_2021-04-24T16-00-37PM.json -x
