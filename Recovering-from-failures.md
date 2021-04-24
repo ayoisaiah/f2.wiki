@@ -100,4 +100,4 @@ $ tree
 └── sami-takarautio-JiqalEW6Ml0-unsplash.jpeg
 ```
 
-Note that once you undo an operation, the corresponding JSON file is deleted automatically from the filesystem since it's now out of date.
+Note that once you undo an operation, the corresponding JSON file is deleted automatically from the filesystem since it's now redundant.
