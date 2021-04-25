@@ -34,6 +34,27 @@ $ f2 -r '{{p}}_{{f}}{{ext}}'
 +-------------+--------------------------+--------+
 ```
 
+## Random string
+
+The `{{r}}` variable is provided for the insertion of a random string in the new name. By default, it returns a random string of 10 letters but the output length and character set can be customised through the following syntax `{{<number>r<characters>}}`. If the number is omitted, it defaults to `10`. If the characters are omitted, it defaults to the letters `a-z`.
+
+For example:
+
+- `{{5r}}`: Returns a random string of 5 letters.
+- `{{15r\d}}: This returns a random string composed of 15 digits. The `\d` is a shorthand for digits 0-9.
+- `{{8r\ld}}`: Returns a random string composed of letters and digits (`\ld` is shorthand for letters and digits).
+- `{{r$#@%^&}}`: Returns a random string of 10 characters composed only of `$#@%^&`.
+
+```bash
+$ f2 -f 'go' -r '{{15r\ld}}' -e
++--------+---------------------+--------+
+| INPUT  |       OUTPUT        | STATUS |
++--------+---------------------+--------+
+| go.mod | yuye4fwb76pk0pa.mod | ok     |
+| go.sum | 3qshovztgiwoszz.sum | ok     |
++--------+---------------------+--------+
+```
+
 ## Date variables
 
 The time attributes of a file can be used in the replacement string. F2 provides variables that enable you to access the file creation time, modification time, access time and more.
