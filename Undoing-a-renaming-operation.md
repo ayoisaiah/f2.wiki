@@ -34,10 +34,10 @@ $ ls ~/.f2/backups
 _home_ayo_dev_demo_bench_images.json
 ```
 
-This backup file can be used to revert the operation through the `--revert` or `-U` flag. The command to revert an operation must be executed in the directory where the original operation was performed, otherwise the backup file will not be found.
+This backup file can be used to revert the operation through the `--undo` or `-u` flag. The command to revert an operation must be executed in the directory where the original operation was performed, otherwise the backup file will not be found.
 
 ```bash
-$ f2 -U # preview the changes
+$ f2 -u # preview the changes
 +-------------------------+----------------------------------------------+--------+
 |          INPUT          |                    OUTPUT                    | STATUS |
 +-------------------------+----------------------------------------------+--------+
@@ -56,7 +56,7 @@ $ f2 -U # preview the changes
 | unsplash-image-013.jpeg | photo-1592312986148-0286379c890d.jpeg        | ok     |
 | unsplash-image-014.jpeg | sami-takarautio-JiqalEW6Ml0-unsplash.jpeg    | ok     |
 +-------------------------+----------------------------------------------+--------+
-$ f2 -Ux # revert the operation
+$ f2 -ux # revert the operation
 ```
 
 **Note that**:
@@ -64,3 +64,4 @@ $ f2 -Ux # revert the operation
 * The backup file is automatically deleted after a successful reversion to the original state.
 * A backup file is not created for reversions, but you can easily undo a reversion by repeating the original renaming command.
 * A backup file is auto created even if there are errors while the renaming operation is being performed. See [recovering from failures](https://github.com/ayoisaiah/f2/wiki/Recovering-from-failures).
+* If any of the renamed files are changed by another program between the time the renaming operation is performed and the time a reversion is attempted, it may cause the reversion to fail for that particular file. You will be notified of which files are unable to be reverted and why.
