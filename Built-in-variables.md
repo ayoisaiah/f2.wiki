@@ -36,17 +36,17 @@ $ f2 -r '{{p}}_{{f}}{{ext}}'
 
 ## Random string
 
-The `{{r}}` variable is provided for the insertion of a random string in the new name. By default, it returns a random string of 10 letters but the output length and character set can be customised through the following syntax `{{<number>r<characters>}}`. If the number is omitted, it defaults to `10`. If the characters are omitted, it defaults to the letters `a-z`.
+The `{{r}}` variable is provided for the insertion of a random string in the new name. By default, it returns a random string of 10 letters but the output length and character set can be customised through the following syntax `{{<number>r_<characters>}}`. If the number is omitted, it defaults to `10`. If the characters are omitted, it defaults to the letters `a-z`.
 
 For example:
 
 - `{{5r}}`: Returns a random string of 5 letters.
-- `{{15r\d}}`: This returns a random string composed of 15 digits. The `\d` is a shorthand for digits `0-9`.
-- `{{8r\ld}}`: Returns a random string composed of letters and digits (`\ld` is shorthand for letters `a-z` and digits `0-9`).
-- `{{r$#@%^&}}`: Returns a random string of 10 characters composed only of `$#@%^&`.
+- `{{15r_d}}`: This returns a random string composed of 15 digits. The `\d` is a shorthand for digits `0-9`.
+- `{{8r_ld}}`: Returns a random string composed of letters and digits (`\ld` is shorthand for letters `a-z` and digits `0-9`).
+- `{{r_$#@%^&}}`: Returns a random string of 10 characters composed only of `$#@%^&`.
 
 ```bash
-$ f2 -f 'go' -r '{{15r\ld}}' -e
+$ f2 -f 'go' -r '{{15r_ld}}' -e
 +--------+---------------------+--------+
 | INPUT  |       OUTPUT        | STATUS |
 +--------+---------------------+--------+
@@ -184,3 +184,5 @@ $ f2 -f '(\d+).*' -r '{{id3.artist}}/{{id3.album}}/$1 {{id3.title}}{{ext}}'
 ```
 
 If a specified ID3 tag is not present in the audio file, the corresponding variable will be replaced with an empty string.
+
+## Fi
