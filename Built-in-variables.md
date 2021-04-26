@@ -43,7 +43,7 @@ For example:
 - `{{5r}}`: Returns a random string of 5 letters.
 - `{{15r_d}}`: This returns a random string composed of 15 digits. The `_d` is a shorthand for digits `0-9`.
 - `{{8r_ld}}`: Returns a random string composed of letters and digits (`_ld` is shorthand for letters `a-z` and digits `0-9`).
-- `{{r_$#@%^&}}`: Returns a random string of 10 characters composed only of `$#@%^&`.
+- `{{r<$#@%^&>}}`: Returns a random string of 10 characters composed only of `$#@%^&`.
 
 ```bash
 $ f2 -f 'go' -r '{{15r_ld}}' -e
