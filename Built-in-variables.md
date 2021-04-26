@@ -41,8 +41,8 @@ The `{{r}}` variable is provided for the insertion of a random string in the new
 For example:
 
 - `{{5r}}`: Returns a random string of 5 letters.
-- `{{15r\d}}: This returns a random string composed of 15 digits. The `\d` is a shorthand for digits 0-9.
-- `{{8r\ld}}`: Returns a random string composed of letters and digits (`\ld` is shorthand for letters and digits).
+- `{{15r\d}}: This returns a random string composed of 15 digits. The `\d` is a shorthand for digits `0-9`.
+- `{{8r\ld}}`: Returns a random string composed of letters and digits (`\ld` is shorthand for letters `a-z` and digits `0-9`).
 - `{{r$#@%^&}}`: Returns a random string of 10 characters composed only of `$#@%^&`.
 
 ```bash
