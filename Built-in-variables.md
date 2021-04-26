@@ -55,6 +55,8 @@ $ f2 -f 'go' -r '{{15r\ld}}' -e
 +--------+---------------------+--------+
 ```
 
+Note that the random string you see in the preview is not going to match what is committed to the filesystem as it will be generated all over again when the operation is executed.
+
 ## Date variables
 
 The time attributes of a file can be used in the replacement string. F2 provides variables that enable you to access the file creation time, modification time, access time and more.
