@@ -159,7 +159,7 @@ ID3 attributes from audio formats such as MP3, FLAC, OGG, M4A, ACC e.t.c can be 
 - `disc`: The disc number.
 - `total_discs`: The total number of discs in the album.
 
-Utilising each variable is as simple inserting the `{{id3.<var>}}` in the replacement string. Here's an example that uses ID3 attributes to organise the tracks in [Blurryface](https://en.wikipedia.org/wiki/Blurryface) into the following directory structure `artist\album\title`:
+Utilising each variable is as simple inserting the `{{id3.<var>}}` in the replacement string. Here's an example that uses ID3 attributes to organise the tracks in [Blurryface](https://en.wikipedia.org/wiki/Blurryface) into the following directory structure `artist/album/title`:
 
 ```bash
 $ f2 -f '(\d+).*' -r '{{id3.artist}}/{{id3.album}}/$1 {{id3.title}}{{ext}}'
