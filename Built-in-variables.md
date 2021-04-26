@@ -67,7 +67,7 @@ The time attributes of a file can be used in the replacement string. F2 provides
 - `mtime`: The last time the contents of the file was modified.
 - `now`: The current time.
 
-The above variables must be combined with a date token (seen below)
+The above variables must be combined with a date token (see below)
 
 ### Date tokens
 
@@ -182,3 +182,5 @@ $ f2 -f '(\d+).*' -r '{{id3.artist}}/{{id3.album}}/$1 {{id3.title}}{{ext}}'
 | 14 Goner.m4a                         | twenty one pilots/Blurryface/14 Goner.m4a                         | ok     |
 +--------------------------------------+-------------------------------------------------------------------+--------+
 ```
+
+If a specified ID3 tag is not present in the audio file, the corresponding variable will be replaced with an empty string.
