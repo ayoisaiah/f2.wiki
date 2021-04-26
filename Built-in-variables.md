@@ -41,8 +41,8 @@ The `{{r}}` variable is provided for the insertion of a random string in the new
 For example:
 
 - `{{5r}}`: Returns a random string of 5 letters.
-- `{{15r_d}}`: This returns a random string composed of 15 digits. The `\d` is a shorthand for digits `0-9`.
-- `{{8r_ld}}`: Returns a random string composed of letters and digits (`\ld` is shorthand for letters `a-z` and digits `0-9`).
+- `{{15r_d}}`: This returns a random string composed of 15 digits. The `_d` is a shorthand for digits `0-9`.
+- `{{8r_ld}}`: Returns a random string composed of letters and digits (`_ld` is shorthand for letters `a-z` and digits `0-9`).
 - `{{r_$#@%^&}}`: Returns a random string of 10 characters composed only of `$#@%^&`.
 
 ```bash
@@ -185,4 +185,16 @@ $ f2 -f '(\d+).*' -r '{{id3.artist}}/{{id3.album}}/$1 {{id3.title}}{{ext}}'
 
 If a specified ID3 tag is not present in the audio file, the corresponding variable will be replaced with an empty string.
 
-## Fi
+## File hashes
+
+F2 supports the use of file hashes such as `md5`, `sha256`, `sha1`, and `sha512` in the replacement string. All you need to do is add the `{{hash.<var>}}` variable in the replacement string.
+
+```bash
+$ f2 -f 'go' -r '{{hash.md5}}_{{hash.sha1}}_{{f}}' -e
++--------+----------------------------------------------------------------------------------+--------+
+| INPUT  |                                      OUTPUT                                      | STATUS |
++--------+----------------------------------------------------------------------------------+--------+
+| go.mod | 410755ff3eede8293b6e7536c346efe5_d6c801d7174304b41624263eb207b3a316a3890a_go.mod | ok     |
+| go.sum | 665d2776064448f882a592814ac62447_43c73785e3c06b2b06b857dd600d5ffabdc81eb3_go.sum | ok     |
++--------+----------------------------------------------------------------------------------+--------+
+```
