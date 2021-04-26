@@ -27,7 +27,7 @@ $ f2 -f '.*' -r "unsplash-image-%03d" -e
 Executing the operation will produce a JSON backup file in the user's home directory as shown below:
 
 ```bash
-$ $ pwd
+$ pwd
 /home/ayo/dev/demo/bench/images
 $ f2 -f '.*' -r "unsplash-image-%03d" -ex
 $ ls ~/.f2/backups
