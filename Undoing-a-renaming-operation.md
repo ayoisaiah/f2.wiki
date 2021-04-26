@@ -59,40 +59,8 @@ $ f2 -U # preview the changes
 $ f2 -Ux # revert the operation
 ```
 
-## Create a backup file manually
-
-Creating a backup file can be done by specifying a file name to the `--output-file` or `-o` flag:
-
-```bash
-$ ls
-a.txt b.txt
-$ f2 -f 'txt' -r 'md' -o backup.json -x
-+-------+--------+--------+
-| INPUT | OUTPUT | STATUS |
-+-------+--------+--------+
-| a.txt | a.md   | ok     |
-| b.txt | b.md   | ok     |
-+-------+--------+--------+
-$ ls
-a.md b.md backup.json
-```
-
-Then all you need to do to reverse the operation is pass the path to the backup file to the `--undo` or `-u` flag. You also need to be in the working directory where the original operation was performed.
-
-```bash
-$ f2 -u backup.json
-+-------+--------+--------+
-| INPUT | OUTPUT | STATUS |
-+-------+--------+--------+
-| a.md  | a.txt  | ok     |
-| b.md  | b.txt  | ok     |
-+-------+--------+--------+
-$ f2 -ux
-```
-
 **Note that**:
 * The auto created backup file is specific to the working directory where F2 is executed. It is overwritten each time you rename files in that working directory.
-* The backup file (auto created or manually created) is automatically deleted after a successful reversion to the original state.
+* The backup file is automatically deleted after a successful reversion to the original state.
 * A backup file is not created for reversions, but you can easily undo a reversion by repeating the original renaming command.
-* A backup file is not auto created for the current operation if you manually create one.
 * A backup file is auto created even if there are errors while the renaming operation is being performed. See [recovering from failures](https://github.com/ayoisaiah/f2/wiki/Recovering-from-failures).
