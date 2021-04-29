@@ -71,3 +71,23 @@ $ f2 -f '.*' -r '50%dr3<15-17>_{{f}}{{ext}}'
 | unattended-upgrades-shutdown.log | LXXXIII_unattended-upgrades-shutdown.log | ok     |
 +----------------------------------+------------------------------------------+--------+
 ```
+
+```bash
+$ f2 -f '.*' -r '%db3<1-3>_{{f}}_%04d{{ext}}'
++----------------------------------+----------------------------------------------+--------+
+|              INPUT               |                    OUTPUT                    | STATUS |
++----------------------------------+----------------------------------------------+--------+
+| alternatives.log                 | 100_alternatives_0001.log                    | ok     |
+| auth.log                         | 111_auth_0002.log                            | ok     |
+| dpkg.log                         | 1010_dpkg_0003.log                           | ok     |
+| error.log                        | 1101_error_0004.log                          | ok     |
+| fontconfig.log                   | 10000_fontconfig_0005.log                    | ok     |
+| history.log                      | 10011_history_0006.log                       | ok     |
+| kern.log                         | 10110_kern_0007.log                          | ok     |
+| mongod.log                       | 11001_mongod_0008.log                        | ok     |
+| postgresql-12-main.log           | 11100_postgresql-12-main_0009.log            | ok     |
+| sysinfo.log                      | 11111_sysinfo_0010.log                       | ok     |
+| term.log                         | 100010_term_0011.log                         | ok     |
+| unattended-upgrades-shutdown.log | 100101_unattended-upgrades-shutdown_0012.log | ok     |
++----------------------------------+----------------------------------------------+--------+
+```
