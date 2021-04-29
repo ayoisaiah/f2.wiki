@@ -9,3 +9,67 @@ Here are some forms of indexing that can be used:
 - `%db`: `b` signifies binary format: 1, 10, 11, 100, e.t.c. Similarly, the `h` in `%dh` signifies hexadecimal formal and the `o` in `%do` signifies octal format.
 - `10%03d5`: The `5` here signifies the step used to increment the numbers so this yields: 010, 015, 020, 025, e.t.c.
 - `%d<1-5,7-8,11>`: The numbers between the angle brackets signify what numbers are to be skipped during the indexing. This yields: 6, 9, 10, 12, e.t.c.
+
+## Examples
+
+Replace 5 numbers
+
+```bash
+$ f2 -f '.*' -r '%03d_{{f}}{{ext}}'
++----------------------------------+--------------------------------------+--------+
+|              INPUT               |                OUTPUT                | STATUS |
++----------------------------------+--------------------------------------+--------+
+| alternatives.log                 | 001_alternatives.log                 | ok     |
+| auth.log                         | 002_auth.log                         | ok     |
+| dpkg.log                         | 003_dpkg.log                         | ok     |
+| error.log                        | 004_error.log                        | ok     |
+| fontconfig.log                   | 005_fontconfig.log                   | ok     |
+| history.log                      | 006_history.log                      | ok     |
+| kern.log                         | 007_kern.log                         | ok     |
+| mongod.log                       | 008_mongod.log                       | ok     |
+| postgresql-12-main.log           | 009_postgresql-12-main.log           | ok     |
+| sysinfo.log                      | 010_sysinfo.log                      | ok     |
+| term.log                         | 011_term.log                         | ok     |
+| unattended-upgrades-shutdown.log | 012_unattended-upgrades-shutdown.log | ok     |
++----------------------------------+--------------------------------------+--------+
+```
+
+```bash
+$ f2 -f '.*' -r '10%03d<15-17>_{{f}}{{ext}}'
++----------------------------------+--------------------------------------+--------+
+|              INPUT               |                OUTPUT                | STATUS |
++----------------------------------+--------------------------------------+--------+
+| alternatives.log                 | 010_alternatives.log                 | ok     |
+| auth.log                         | 011_auth.log                         | ok     |
+| dpkg.log                         | 012_dpkg.log                         | ok     |
+| error.log                        | 013_error.log                        | ok     |
+| fontconfig.log                   | 014_fontconfig.log                   | ok     |
+| history.log                      | 018_history.log                      | ok     |
+| kern.log                         | 019_kern.log                         | ok     |
+| mongod.log                       | 020_mongod.log                       | ok     |
+| postgresql-12-main.log           | 021_postgresql-12-main.log           | ok     |
+| sysinfo.log                      | 022_sysinfo.log                      | ok     |
+| term.log                         | 023_term.log                         | ok     |
+| unattended-upgrades-shutdown.log | 024_unattended-upgrades-shutdown.log | ok     |
++----------------------------------+--------------------------------------+--------+
+```
+
+```bash
+$ f2 -f '.*' -r '50%dr3<15-17>_{{f}}{{ext}}'
++----------------------------------+------------------------------------------+--------+
+|              INPUT               |                  OUTPUT                  | STATUS |
++----------------------------------+------------------------------------------+--------+
+| alternatives.log                 | L_alternatives.log                       | ok     |
+| auth.log                         | LIII_auth.log                            | ok     |
+| dpkg.log                         | LVI_dpkg.log                             | ok     |
+| error.log                        | LIX_error.log                            | ok     |
+| fontconfig.log                   | LXII_fontconfig.log                      | ok     |
+| history.log                      | LXV_history.log                          | ok     |
+| kern.log                         | LXVIII_kern.log                          | ok     |
+| mongod.log                       | LXXI_mongod.log                          | ok     |
+| postgresql-12-main.log           | LXXIV_postgresql-12-main.log             | ok     |
+| sysinfo.log                      | LXXVII_sysinfo.log                       | ok     |
+| term.log                         | LXXX_term.log                            | ok     |
+| unattended-upgrades-shutdown.log | LXXXIII_unattended-upgrades-shutdown.log | ok     |
++----------------------------------+------------------------------------------+--------+
+```
