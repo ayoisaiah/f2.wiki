@@ -12,8 +12,6 @@ Here are some forms of indexing that can be used:
 
 ## Examples
 
-Replace 5 numbers
-
 ```bash
 $ f2 -f '.*' -r '%03d_{{f}}{{ext}}'
 +----------------------------------+--------------------------------------+--------+
