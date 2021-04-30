@@ -16,6 +16,7 @@
 ## Documentation
 
 - [Installation](https://github.com/ayoisaiah/f2/wiki/Installation)
+- [Command-line options](https://github.com/ayoisaiah/f2/wiki/Command-line-options)
 - [Usage examples](https://github.com/ayoisaiah/f2/wiki/Renaming-Recipes)
 - [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables)
 
