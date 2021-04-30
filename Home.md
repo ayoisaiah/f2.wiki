@@ -17,8 +17,10 @@
 
 - [Installation](https://github.com/ayoisaiah/f2/wiki/Installation)
 - [Usage examples](https://github.com/ayoisaiah/f2/wiki/Renaming-Recipes)
+- [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables)
 
 ## Troubleshooting
 
 - [Validation and conflict detection](https://github.com/ayoisaiah/f2/wiki/Validation-and-conflict-detection)
+- [Undoing a renaming operation](https://github.com/ayoisaiah/f2/wiki/Undoing-a-renaming-operation)
 - [Recovering from failures](https://github.com/ayoisaiah/f2/wiki/Recovering-from-failures)
