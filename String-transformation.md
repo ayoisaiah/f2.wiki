@@ -1,4 +1,8 @@
-F2 provides options for converting file names to uppercase or lowercase characters. You can apply this transformation to the entire filename (including the extension), or a part of the filename. Here's what you need to use in the replacement string:
+F2 provides options for transforming file names in a variety of ways. For example, you can convert matched characters in a file name to uppercase or lowercase characters. This transformation can be applied to the entire filename (including the extension), or a part of the filename.
+
+## Case transformation
+
+Here's what you need to use in the replacement string:
 
 * `\Cu` for UPPERCASE.
 * `\Cl` for lowercase.
