@@ -21,7 +21,6 @@ $ f2 -f 'operation' -r 'validate'
 | operation_unix_test.go    | validate_unix_test.go    | ❌ [Path already exists] |
 | operation_windows_test.go | validate_windows_test.go | ❌ [Path already exists] |
 +---------------------------+--------------------------+--------------------------+
-Conflict detected! Please resolve before proceeding or append the -F flag to fix conflicts automatically
 ```
 
 Invalid characters error in Windows:
@@ -36,7 +35,6 @@ $ f2 -f 'validate' -r 'val>?dat:e' # windows
 | validate_unix_test.go    | val>?dat:e_unix_test.go    | ❌ [Invalid characters present: (>,?,:)] |
 | validate_windows_test.go | val>?dat:e_windows_test.go | ❌ [Invalid characters present: (>,?,:)] |
 +--------------------------+----------------------------+------------------------------------------+
-Conflict detected! Please resolve before proceeding or append the -F flag to fix conflicts automatically
 ```
 
 ## Auto fixing conflicts
@@ -103,11 +101,11 @@ Using the `-F` flag will fix the conflict by leaving the file name unchanged.
 
 ```bash
 $ f2 -f 'a.txt' -F
-+-------+--------+--------+
-| INPUT | OUTPUT | STATUS |
-+-------+--------+--------+
-| a.txt | a.txt  | ok     |
-+-------+--------+--------+
++-------+--------+-----------+
+| INPUT | OUTPUT |   STATUS  |
++-------+--------+-----------+
+| a.txt | a.txt  | unchanged |
++-------+--------+-----------+
 ```
 
 #### 4. Target path contains invalid characters
