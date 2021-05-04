@@ -121,10 +121,10 @@ Currently supported variables:
 - `model`: The camera model (e.g. Canon EOS 5D Mark III).
 - `make`: The camera maker (e.g. Canon).
 - `lens`: The lens model.
-- `et`: The exposure time (e.g. 1/400s).
+- `et`: The exposure time (e.g. 1/400).
 - `wh`: The image dimensions (e.g 4032x3024).
-- `fnum`: The aperture (e.g. f/1.6).
-- `fl`: The focal length of the lens (e.g 52mm)
+- `fnum`: The aperture (e.g. 1.6).
+- `fl`: The focal length of the lens (e.g 52)
 - `dt`: The image creation date. This must be combined with a date token
 (e.g `{{exif.dt.YYYY}}`).
 
@@ -133,7 +133,7 @@ Currently supported variables:
 It might be handy to utilise exif variables when organising your photography collection:
 
 ```bash
-$ f2 -r '{{exif.model}}_{{exif.fl}}_{{exif.et}}_{{exif.wh}}_{{f}}{{ext}}'
+$ f2 -r '{{exif.model}}_{{exif.fl}}mm_{{exif.et}}s_{{exif.wh}}_{{f}}{{ext}}'
 +-----------------+-------------------------------------------------------------+--------+
 |      INPUT      |                           OUTPUT                            | STATUS |
 +-----------------+-------------------------------------------------------------+--------+
