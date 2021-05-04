@@ -50,7 +50,14 @@ $ f2 -f '^t.*g.' -r '\Tct'
 
 ## Clean up filenames
 
-Remove characters not allowed in Windows' file names (`<`, `>`, `"`, `:`, `\`, `/`, `|`, `?` and `*`) using `\Twin`:
+The following set of transformations can help you clean up file names when moving the files to a different operating system. For example, when switching from from Linux to Windows or from macOS to Windows.
+
+- `\Twin`: Remove characters not allowed in Windows' file names (`<`, `>`, `"`, `:`, `\`, `/`, `|`, `?` and `*`).
+- `\Tmac`: Remove characters not allowed in macOS file names (`:`).
+
+**Examples**
+
+Strip file name of windows forbidden characters:
 
 ```bash
 $ f2 -f 'abc.*' -r '\Twin' -e
@@ -61,7 +68,7 @@ $ f2 -f 'abc.*' -r '\Twin' -e
 +-----------------+-------------+--------+
 ```
 
-Remove characters not allowed in macOS file names (`:`) using `\Tmac`:
+Strip file name of macOS forbidden characters:
 
 ```bash
 $ f2 -f 'abc.*' -r '\Tmac' -e
