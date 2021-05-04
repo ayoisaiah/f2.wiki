@@ -11,11 +11,13 @@ AUTHOR:
    Ayooluwa Isaiah <ayo@freshman.tech>
 
 VERSION:
-   v1.5.3
+   v1.5.7
 
 FLAGS:
    --find <pattern>, -f <pattern>       Search <pattern>. Treated as a regular expression by default. Use -s or --string-mode to opt out
    --replace <string>, -r <string>      Replacement <string>. If omitted, defaults to an empty string. Supports built-in and regex capture variables
+   --replace-limit value, -l value      Limit the number of replacements to be made (replaces all matches if set to 0) (default: 0)
+   --string-mode, -s                    Opt into string literal mode by treating find expressions as non-regex strings (default: false)
    --exclude <pattern>, -E <pattern>    Exclude files/directories that match the given find pattern. Treated as a regular expression. Multiple exclude <pattern>s can be specified.
    --exec, -x                           Execute the batch renaming operation (default: false)
    --recursive, -R                      Rename files recursively (default: false)
@@ -30,7 +32,6 @@ FLAGS:
    --only-dir, -D                       Rename only directories (implies include-dir) (default: false)
    --hidden, -H                         Include hidden files and directories (default: false)
    --fix-conflicts, -F                  Fix any detected conflicts with auto indexing (default: false)
-   --string-mode, -s                    Opt into string literal mode by treating find expressions as non-regex strings (default: false)
    --help, -h                           show help (default: false)
    --version, -v                        print the version (default: false)
 
