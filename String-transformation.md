@@ -4,14 +4,14 @@ F2 provides options for transforming file names in a variety of ways. For exampl
 
 Here's what you need to use in the replacement string:
 
-* `\Cu` for UPPERCASE.
-* `\Cl` for lowercase.
-* `\Ct` for Title Case. Not that this converts all the characters to lowercase first.
+* `\Tcu` for UPPERCASE.
+* `\Tcl` for lowercase.
+* `\Tct` for Title Case. Not that this converts all the characters to lowercase first.
 
 Make all letters lowercase:
 
 ```bash
-$ f2 -f '.*.TXT' -r '\Cl'
+$ f2 -f '.*.TXT' -r '\Tcl'
 +---------+---------+--------+
 |  INPUT  | OUTPUT  | STATUS |
 +---------+---------+--------+
@@ -25,7 +25,7 @@ $ f2 -f '.*.TXT' -r '\Cl'
 Make all letters uppercase:
 
 ```bash
-$ f2 -f '.*.txt' -r '\Cu'
+$ f2 -f '.*.txt' -r '\Tcu'
 +-------------------------------------------------+-------------------------------------------------+--------+
 |                      INPUT                      |                     OUTPUT                      | STATUS |
 +-------------------------------------------------+-------------------------------------------------+--------+
@@ -38,10 +38,23 @@ $ f2 -f '.*.txt' -r '\Cu'
 Transform each word to title case:
 
 ```bash
-$ f2 -f '^t.*g.' -r '\Ct'
+$ f2 -f '^t.*g.' -r '\Tct'
 +-------------------------------------------------+-------------------------------------------------+--------+
 |                      INPUT                      |                     OUTPUT                      | STATUS |
 +-------------------------------------------------+-------------------------------------------------+--------+
 | the quick brown fox jumps over the lazy dog.txt | The Quick Brown Fox Jumps Over The Lazy Dog.txt | ok     |
 +-------------------------------------------------+-------------------------------------------------+--------+
+```
+
+## Clean up filenames
+
+Remove characters not allowed in Windows' file names using `\Twin`:
+
+```bash
+$ f2 -f 'abc.*' -r '\Twin' -e
++-----------------+-------------+--------+
+|      INPUT      |   OUTPUT    | STATUS |
++-----------------+-------------+--------+
+| abc<>_{}*?.epub | abc_{}.epub | ok     |
++-----------------+-------------+--------+
 ```
