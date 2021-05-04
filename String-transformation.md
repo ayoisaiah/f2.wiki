@@ -50,7 +50,7 @@ $ f2 -f '^t.*g.' -r '\Tct'
 
 ## Clean up filenames
 
-Remove characters not allowed in Windows' file names () using `\Twin`:
+Remove characters not allowed in Windows' file names (`<`, `>`, `"`, `:`, `\`, `/`, `|`, `?` and `*`) using `\Twin`:
 
 ```bash
 $ f2 -f 'abc.*' -r '\Twin' -e
@@ -61,7 +61,7 @@ $ f2 -f 'abc.*' -r '\Twin' -e
 +-----------------+-------------+--------+
 ```
 
-Remove characters not allowed in macOS file names using `\Tmac`:
+Remove characters not allowed in macOS file names (`:`) using `\Tmac`:
 
 ```bash
 $ f2 -f 'abc.*' -r '\Tmac' -e
