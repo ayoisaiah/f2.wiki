@@ -121,7 +121,7 @@ Currently supported variables:
 - `model`: The camera model (e.g. Canon EOS 5D Mark III).
 - `make`: The camera maker (e.g. Canon).
 - `lens`: The lens model.
-- `et`: The exposure time (e.g. 1/400).
+- `et`: The exposure time (e.g. `1/400`) which is outputted as `1_400`.
 - `wh`: The image dimensions (e.g 4032x3024).
 - `fnum`: The aperture (e.g. 1.6).
 - `fl`: The focal length of the lens (e.g 52)
@@ -133,13 +133,13 @@ Currently supported variables:
 It might be handy to utilise exif variables when organising your photography collection:
 
 ```bash
-$ f2 -r '{{exif.model}}_{{exif.fl}}mm_{{exif.et}}s_{{exif.wh}}_{{f}}{{ext}}'
+$ f2 -r '{{exif.model}}-{{exif.fl}}mm-{{exif.et}}s-{{exif.wh}}-{{f}}{{ext}}'
 +-----------------+-------------------------------------------------------------+--------+
 |      INPUT      |                           OUTPUT                            | STATUS |
 +-----------------+-------------------------------------------------------------+--------+
-| bike.jpeg       | SM-G975F_4.32mm_1_100s_4032x3024_bike.jpeg                  | ok     |
-| proraw.dng      | iPhone 12 Pro Max_5.1mm_1_121s_4032x3024_proraw.dng         | ok     |
-| tractor-raw.cr2 | Canon EOS 5D Mark III_24mm_1_125s_5760x3840_tractor-raw.cr2 | ok     |
+| bike.jpeg       | SM-G975F-4.32mm-1_100s-4032x3024-bike.jpeg                  | ok     |
+| proraw.dng      | iPhone 12 Pro Max-5.1mm-1_121s-4032x3024-proraw.dng         | ok     |
+| tractor-raw.cr2 | Canon EOS 5D Mark III-24mm-1_125s-5760x3840-tractor-raw.cr2 | ok     |
 +-----------------+-------------------------------------------------------------+--------+
 ```
 
