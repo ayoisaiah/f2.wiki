@@ -13,7 +13,7 @@ $ f2 -f 'Screenshot' -r 'Image'
 +--------------------+---------------+--------+
 ```
 
-By default, find expressions are treated as regex. Use `-s` or `--string-mode` to disable regex. This helps when replacing filenames with characters that have a special meaning in regex such as `- . { } ( [ ] )`.
+By default, arguments to `--find` are treated as regular expressions. Use `-s` or `--string-mode` to disable regex. This helps when replacing filenames with characters that have a special meaning in regex such as `- . { } ( [ ] )`.
 
 **Regex enabled**:
 
@@ -39,6 +39,30 @@ $ f2 -f '(2021)' -r '[2022]' -s
 | No Pressure (2021) S01.E02.2160p.mp4 | No Pressure [2022] S01.E02.2160p.mp4 | ok     |
 | No Pressure (2021) S01.E03.2160p.mp4 | No Pressure [2022] S01.E03.2160p.mp4 | ok     |
 +--------------------------------------+--------------------------------------+--------+
+```
+
+## Limit the number of replacements
+
+The `-l` or `--replace-limit` flag can be used to limit the number of matches that should be replaced. For example, to replace the first match only, set `-l` to `1` as shown below:
+
+```bash
+$ f2 -f 'abc' -r '123' -l 1
++-----------------+-----------------+--------+
+|      INPUT      |     OUTPUT      | STATUS |
++-----------------+-----------------+--------+
+| abc_abc_abc.txt | 123_abc_abc.txt | ok     |
++-----------------+-----------------+--------+
+```
+
+You can also set `-l` to a negative number to start replacing the matches from the end of the file name. Here's how to replace the last 2 matches:
+
+```bash
+$ f2 -f 'abc' -r '123' -l -2
++-----------------+-----------------+--------+
+|      INPUT      |     OUTPUT      | STATUS |
++-----------------+-----------------+--------+
+| abc_abc_abc.txt | abc_123_123.txt | ok     |
++-----------------+-----------------+--------+
 ```
 
 ## Recursive find and replace
