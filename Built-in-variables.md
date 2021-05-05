@@ -133,14 +133,17 @@ Currently supported variables:
 It might be handy to utilise exif variables when organising your photography collection:
 
 ```bash
-$ f2 -r '{{exif.model}}-{{exif.fl}}mm-{{exif.et}}s-{{exif.wh}}-{{f}}{{ext}}'
-+-----------------+-------------------------------------------------------------+--------+
-|      INPUT      |                           OUTPUT                            | STATUS |
-+-----------------+-------------------------------------------------------------+--------+
-| bike.jpeg       | SM-G975F-4.32mm-1_100s-4032x3024-bike.jpeg                  | ok     |
-| proraw.dng      | iPhone 12 Pro Max-5.1mm-1_121s-4032x3024-proraw.dng         | ok     |
-| tractor-raw.cr2 | Canon EOS 5D Mark III-24mm-1_125s-5760x3840-tractor-raw.cr2 | ok     |
-+-----------------+-------------------------------------------------------------+--------+
+$ f2 -r '{{x.model}}-{{x.fl}}mm-ISO{{x.iso}}-{{x.make}}-{{f}}{{ext}}' -E 'json'
++-----------------+------------------------------------------------------------+--------+
+|      INPUT      |                           OUTPUT                           | STATUS |
++-----------------+------------------------------------------------------------+--------+
+| bike.jpeg       | SM-G975F-4.32mm-ISO50-samsung-bike.jpeg                    | ok     |
+| leica_m8.dng    | M8 Digital Camera-50mm-ISO160-Leica Camera AG-leica_m8.dng | ok     |
+| nikon_d3100.nef | NIKON D3100-18mm-ISO1800-NIKON CORPORATION-nikon_d3100.nef | ok     |
+| proraw.dng      | iPhone 12 Pro Max-5.1mm-ISO32-Apple-proraw.dng             | ok     |
+| sony_rx100.arw  | DSC-RX100-10.4mm-ISO640-SONY-sony_rx100.arw                | ok     |
+| tractor-raw.cr2 | Canon EOS 5D Mark III-24mm-ISO200-Canon-tractor-raw.cr2    | ok     |
++-----------------+------------------------------------------------------------+--------+
 ```
 
 ## ID3 variables
