@@ -1,3 +1,5 @@
+This document presents several ways in which F2 may be utilised to perform a bulk renaming operation.
+
 ## Basic find and replace
 
 Replace all instances of `Screenshot` in the current directory with `Image`:
@@ -43,7 +45,7 @@ $ f2 -f '(2021)' -r '[2022]' -s
 
 ## Limit the number of replacements
 
-The `-l` or `--replace-limit` flag can be used to limit the number of matches that should be replaced. For example, to replace the first match only, set `-l` to `1` as shown below:
+All matches in a file name are replaced by default, but the `-l` or `--replace-limit` flag may be used to limit the number of matches to be replaced. For example, to replace the first match only, set `-l` to `1` as shown below:
 
 ```bash
 $ f2 -f 'abc' -r '123' -l 1
@@ -65,9 +67,10 @@ $ f2 -f 'abc' -r '123' -l -2
 +-----------------+-----------------+--------+
 ```
 
-## Recursive find and replace
+## Recursive find and replace (with or without depth limit)
 
-Replace all instances of `js` to `ts` in the current directory and all sub directories (no depth limit by default).
+When recursively replacing files (through `-R` or `--recursive`), there is no depth limit to the amount of directories that will be traversed by default.
+Here's an example that replaces all instances of `js` to `ts` in the current directory and all sub directories.
 
 ```bash
 $ f2 -f 'js' -r 'ts' -R
@@ -83,7 +86,7 @@ $ f2 -f 'js' -r 'ts' -R
 +---------------------+---------------------+--------+
 ```
 
-Use the `--max-depth` or `-m` flag to provide a maximum depth limit:
+The `--max-depth` or `-m` flag can be used to provide a maximum depth limit:
 
 ```bash
 $ f2 -f 'js' -r 'ts' -R -m 1
@@ -99,8 +102,7 @@ $ f2 -f 'js' -r 'ts' -R -m 1
 
 ## Include directories
 
-Directories are exempted from the renaming operation by default. Use the `-d` or
-`--include-dir` flag to include them.
+Directories are exempted from the renaming operation by default. Use the `-d` or `--include-dir` flag to include them.
 
 *Original tree*:
 
@@ -152,15 +154,29 @@ $ f2 -f 'pic' -r 'image' -D -x
     └── pic-03.avif
 ```
 
-## Ignore extensions
+## Ignore file extensions
 
-The file extension is matched by default. If this behaviour is not desired, use
-the `--ignore-ext` or `-e` flag:
+The file extension is matched by default. If this behaviour is not desired, use the `--ignore-ext` or `-e` flag.
+
 
 ```bash
 $ ls
 a-jpeg-file.jpeg file.jpeg
 ```
+
+**Without the `-e` flag**
+
+```bash
+$ f2 -f 'jpeg' -r 'jpg'
++------------------+----------------+--------+
+|      INPUT       |     OUTPUT     | STATUS |
++------------------+----------------+--------+
+| a-jpeg-file.jpeg | a-jpg-file.jpg | ok     |
+| file.jpeg        | file.jpg       | ok     |
++------------------+----------------+--------+
+```
+
+**With the `-e` flag**
 
 ```bash
 $ f2 -f 'jpeg' -r 'jpg' -e
@@ -173,22 +189,24 @@ $ f2 -f 'jpeg' -r 'jpg' -e
 
 ## Strip out unwanted text
 
-You can strip out text by leaving out the `-r` flag. It defaults to an empty string:
+You can strip out text by leaving out the `-r` or `--replace` flag. Here's an example that removes all spaces from a file name
 
 ```bash
-$ f2 -f 'pic-'
-+-------------+---------+--------+
-|    INPUT    | OUTPUT  | STATUS |
-+-------------+---------+--------+
-| pic-02.avif | 02.avif | ok     |
-| pic-03.avif | 03.avif | ok     |
-+-------------+---------+--------+
+$ f2 -f ' '
++------------------------------------------------------------------+--------------------------------------------------------------+--------+
+|                              INPUT                               |                            OUTPUT                            | STATUS |
++------------------------------------------------------------------+--------------------------------------------------------------+--------+
+| 2020-06-17 09.43.54 github.com 157b128ef9cd.png                  | 2020-06-1709.43.54github.com157b128ef9cd.png                 | ok     |
+| 2020-06-18 11.03.58 insights.stackoverflow.com b733180999f8.png  | 2020-06-1811.03.58insights.stackoverflow.comb733180999f8.png | ok     |
+| 2020-06-18 11.13.46 insights.stackoverflow.com  1c5cf25b37a0.png | 2020-06-1811.13.46insights.stackoverflow.com1c5cf25b37a0.png | ok     |
+| 2020-07-14 21.50.24 localhost ebe423 b5bfec.png                  | 2020-07-1421.50.24localhostebe423b5bfec.png                  | ok     |
+| 2020-09-29 16.03.44 tmuxcheatsheet.com 2c07e621f49f.png          | 2020-09-2916.03.44tmuxcheatsheet.com2c07e621f49f.png         | ok     |
++------------------------------------------------------------------+--------------------------------------------------------------+--------+
 ```
 
 ## Rename using an auto incrementing number
 
-You can specify an auto incrementing integer in the replacement string using the
-format below:
+You can specify an [auto incrementing integer](https://github.com/ayoisaiah/f2/wiki/Indexing) in the replacement string using the format below:
 
   - `%d`: 1,2,3 e.t.c
   - `%02d`: 01, 02, 03, e.t.c.
@@ -205,31 +223,7 @@ $ f2 -f '.*\.' -r '%03d.'
 +-----------------------------------------+---------+--------+
 ```
 
-You can also specify the number to start from using the `-n` flag:
-
-```bash
-$ f2 -f '.*\.' -r '%03d.' -n 20
-+-----------------------------------------+---------+--------+
-|                  INPUT                  | OUTPUT  | STATUS |
-+-----------------------------------------+---------+--------+
-| Screenshot from 2020-04-19 22-17-02.png | 020.png | ok     |
-| Screenshot from 2020-04-19 23-17-02.png | 021.png | ok     |
-| Screenshot from 2020-04-19 24-17-02.png | 022.png | ok     |
-+-----------------------------------------+---------+--------+
-```
-
-## Replace spaces with underscores
-
-```bash
-$ f2 -f '\s' -r '_'
-+--------------------+--------------------+--------+
-|       INPUT        |       OUTPUT       | STATUS |
-+--------------------+--------------------+--------+
-| Screenshot (1).png | Screenshot_(1).png | ok     |
-| Screenshot (2).png | Screenshot_(2).png | ok     |
-| Screenshot (3).png | Screenshot_(3).png | ok     |
-+--------------------+--------------------+--------+
-```
+More details on how to customise the indexing (such as the number to start from, numbers to skip, e.t.c) can be found [here](https://github.com/ayoisaiah/f2/wiki/Indexing).
 
 ## Ignore cases
 
