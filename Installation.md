@@ -37,3 +37,34 @@ $ chmod +x f2
 # move binary to path
 $ sudo mv f2 /usr/local/bin
 ```
+
+**For macOS**:
+
+```bash
+# download archive
+$ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.5.7/f2_1.5.7_darwin_amd64.tar.gz
+
+# extract archive
+$ tar -xvzf f2_1.5.7_darwin_amd64.tar.gz
+
+# make binary executable
+$ chmod +x f2
+
+# move binary to path
+$ sudo mv f2 /usr/local/bin
+```
+
+**For Windows**:
+
+Learn how to add a directory to your `$PATH` in Windows [here](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/).
+
+```powershell
+# download archive
+$ curl.exe -LO https://github.com/ayoisaiah/f2/releases/download/v1.5.7/f2_1.5.7_windows_amd64.tar.gz
+
+# extract archive
+$ tar -xvzf f2_1.5.7_windows_amd64.tar.gz
+
+# move binary a directory in your path
+$ move f2.exe C:\Users\<user>\.bin
+```
