@@ -68,3 +68,31 @@ $ tar -xvzf f2_1.5.7_windows_amd64.tar.gz
 # move binary a directory in your path
 $ move f2.exe C:\Users\<user>\.bin
 ```
+
+## Build from source
+
+1. Verify that you have Go v1.16 or later installed:
+
+```bash
+$ go version
+go version go1.16 linux/amd64
+```
+
+2. Clone this repository
+
+```bash
+$ git clone https://github.com/ayoisaiah/f2
+$ cd f2
+```
+
+3. Build and install binary to `$GOBIN`
+
+```bash
+$ go install ./...
+```
+
+4. Run `f2 --version` to see if it worked
+
+```bash
+$ f2 --version
+```
