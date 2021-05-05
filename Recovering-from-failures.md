@@ -49,7 +49,7 @@ $ f2 -f '.*' -r "unsplash-image-%03d" -ex
 | photo-1555650645-ff8cf7397d9a.jpeg        | unsplash-image-012.jpeg | operation not permitted |
 | sami-takarautio-JiqalEW6Ml0-unsplash.jpeg | unsplash-image-014.jpeg | operation not permitted |
 +-------------------------------------------+-------------------------+-------------------------+
-Some files could not be renamed. The successful operations have been written to .f2_2021-04-24T16-00-37PM.json. To revert the changes, pass this file to the --undo flag.
+Some files could not be renamed. To revert the changes, run: f2 -u.
 ```
 
 If an error is detected (as above), the entire renaming operation is printed out with the successes above and failures below. The directory now looks like this:
@@ -73,13 +73,13 @@ $ tree
 └── unsplash-image-013.jpeg
 ```
 
-Assuming you don't like the fact that some files were renamed while others were not, you can revert the operation using the JSON file (`.f2_2021-04-24T16-00-37PM.json`) that was outputted in the previous command. Here's how:
+Assuming you don't like the fact that some files were renamed while others were not, you can revert the operation by using the `--undo` or `-u` flag. Here's how:
 
 ```bash
-$ f2 -u .f2_2021-04-24T16-00-37PM.json -x
+$ f2 -u -x
 ```
 
-And now, things have been restored to the earlier state:
+Everything is now restored to the previous state:
 
 ```bash
 $ tree
@@ -100,4 +100,6 @@ $ tree
 └── sami-takarautio-JiqalEW6Ml0-unsplash.jpeg
 ```
 
-Note that once you undo an operation, the corresponding JSON file is deleted automatically from the filesystem since it's now redundant.
+**Note that**:
+- The undo operation must be performed in the same directory as the original renaming operation.
+- You can only undo an operation once. You cannot undo an "undo operation", but you can always repeat the original renaming command.
