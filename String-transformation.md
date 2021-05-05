@@ -52,8 +52,11 @@ $ f2 -f '^t.*g.' -r '\Tct'
 
 The following set of transformations can help you clean up file names when moving the files to a different operating system. For example, when switching from from Linux to Windows or from macOS to Windows.
 
+Here are the available options:
+
 - `\Twin`: Remove characters not allowed in Windows' file names (`<`, `>`, `"`, `:`, `\`, `/`, `|`, `?` and `*`).
 - `\Tmac`: Remove characters not allowed in macOS file names (`:`).
+- `\Td`: Replace diacritics in file names so that `très bien.jpg` becomes `tres bien.jpg`.
 
 **Examples**
 
@@ -77,4 +80,15 @@ $ f2 -f 'abc.*' -r '\Tmac' -e
 +-------------+---------+--------+
 | abc::::.txt | abc.txt | ok     |
 +-------------+---------+--------+
+```
+
+Remove diacritics from file names:
+
+```bash
+$ f2 -f 'žůžo' -r '\Td'
++----------+----------+--------+
+|  INPUT   |  OUTPUT  | STATUS |
++----------+----------+--------+
+| žůžo.txt | zuzo.txt | ok     |
++----------+----------+--------+
 ```
