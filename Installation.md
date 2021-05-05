@@ -58,7 +58,7 @@ $ sudo mv f2 /usr/local/bin
 
 Learn how to add a directory to your `$PATH` in Windows [here](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/).
 
-```powershell
+```bash
 # download archive
 $ curl.exe -LO https://github.com/ayoisaiah/f2/releases/download/v1.5.7/f2_1.5.7_windows_amd64.tar.gz
 
