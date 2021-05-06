@@ -62,4 +62,111 @@ Here's the result:
 
 ![New directory structure after renaming the files](https://ik.imagekit.io/turnupdev/f2-demo-music-2_3EfzxnGUW.png?tr:q-100)
 
-## Organising images files
+## Organising images files by year and camera
+
+Assuming the image files in a directory are taken in the same location but at different times and using different cameras, we can organise them by the location name, year, and use a consistent naming scheme for the files.
+
+![Current working state of directory](hhttps://ik.imagekit.io/turnupdev/f2-demo-images-1_1__UtDeTQmo6_.png?tr:q-100)
+
+Let's rename the files so that they conform to this structure: `<location>/<year>/<month-day-year>_<time>_<camera maker>-<camera model>.<extension>`
+
+```bash
+$ f2 -r 'Olumo-Rock/{{exif.dt.YYYY}}/{{exif.dt.MMM}}-{{exif.dt.DD}}-{{exif.dt.YYYY}}_{{exif.dt.H}}-{{exif.dt.mm}}-{{exif.dt.ss}}_{{exif.make}}-{{exif.model}}{{ext}}'
++---------------------------+-------------------------------------------------------------------+--------+
+|           INPUT           |                              OUTPUT                               | STATUS |
++---------------------------+-------------------------------------------------------------------+--------+
+| 20181202_095611.jpg       | Olumo-Rock\2018\Dec-02-2018_09-56-11_samsung-SAMSUNG-SM-G935A.jpg | ok     |
+| 20181202_095610.jpg       | Olumo-Rock\2018\Dec-02-2018_09-56-10_samsung-SAMSUNG-SM-G935A.jpg | ok     |
+| 20181202_095608.jpg       | Olumo-Rock\2018\Dec-02-2018_09-56-08_samsung-SAMSUNG-SM-G935A.jpg | ok     |
+| 20181202_095604.jpg       | Olumo-Rock\2018\Dec-02-2018_09-56-04_samsung-SAMSUNG-SM-G935A.jpg | ok     |
+| 20181202_095558.jpg       | Olumo-Rock\2018\Dec-02-2018_09-55-58_samsung-SAMSUNG-SM-G935A.jpg | ok     |
+| 20181202_095557.jpg       | Olumo-Rock\2018\Dec-02-2018_09-55-57_samsung-SAMSUNG-SM-G935A.jpg | ok     |
+| 20181202_095553.jpg       | Olumo-Rock\2018\Dec-02-2018_09-55-53_samsung-SAMSUNG-SM-G935A.jpg | ok     |
+| 20181202_095551.jpg       | Olumo-Rock\2018\Dec-02-2018_09-55-51_samsung-SAMSUNG-SM-G935A.jpg | ok     |
+| 333.dng                   | Olumo-Rock\2019\Nov-15-2019_17-40-16_Apple-iPhone 7.dng           | ok     |
+| 208.dng                   | Olumo-Rock\2019\Nov-15-2019_17-02-51_Apple-iPhone 7.dng           | ok     |
+| 334.dng                   | Olumo-Rock\2019\Nov-15-2019_17-40-17_Apple-iPhone 7.dng           | ok     |
+| 283.dng                   | Olumo-Rock\2019\Nov-15-2019_17-30-33_Apple-iPhone 7.dng           | ok     |
+| 336.dng                   | Olumo-Rock\2019\Nov-15-2019_17-40-26_Apple-iPhone 7.dng           | ok     |
+| 210.dng                   | Olumo-Rock\2019\Nov-15-2019_17-02-52_Apple-iPhone 7.dng           | ok     |
+| 206.dng                   | Olumo-Rock\2019\Nov-15-2019_17-01-45_Apple-iPhone 7.dng           | ok     |
+| 207.dng                   | Olumo-Rock\2019\Nov-15-2019_17-01-54_Apple-iPhone 7.dng           | ok     |
+| 335.dng                   | Olumo-Rock\2019\Nov-15-2019_17-40-18_Apple-iPhone 7.dng           | ok     |
+| 20190813_120838.jpg       | Olumo-Rock\2019\Aug-13-2019_12-08-38_samsung-SM-G975F.jpg         | ok     |
+| 20190813_120832.jpg       | Olumo-Rock\2019\Aug-13-2019_12-08-32_samsung-SM-G975F.jpg         | ok     |
+| 20190813_120913.jpg       | Olumo-Rock\2019\Aug-13-2019_12-09-13_samsung-SM-G975F.jpg         | ok     |
+| 2019-09-23 05.36.54 1.jpg | Olumo-Rock\2019\Aug-13-2019_12-31-21_samsung-SM-G975F.jpg         | ok     |
+| 2019-09-23 05.39.23 1.jpg | Olumo-Rock\2019\Aug-13-2019_12-31-15_samsung-SM-G975F.jpg         | ok     |
+| 20190813_120841.jpg       | Olumo-Rock\2019\Aug-13-2019_12-08-41_samsung-SM-G975F.jpg         | ok     |
+| 20190813_120853.jpg       | Olumo-Rock\2019\Aug-13-2019_12-08-54_samsung-SM-G975F.jpg         | ok     |
+| 20190813_120908.jpg       | Olumo-Rock\2019\Aug-13-2019_12-09-08_samsung-SM-G975F.jpg         | ok     |
+| 20190813_120828.jpg       | Olumo-Rock\2019\Aug-13-2019_12-08-28_samsung-SM-G975F.jpg         | ok     |
+| 2019-09-23 05.43.10 1.jpg | Olumo-Rock\2019\Aug-13-2019_12-30-12_samsung-SM-G975F.jpg         | ok     |
+| 20200110_174738.jpg       | Olumo-Rock\2020\Jan-10-2020_17-47-38_samsung-SM-G975F.jpg         | ok     |
+| 20200110_174439.jpg       | Olumo-Rock\2020\Jan-10-2020_17-44-39_samsung-SM-G975F.jpg         | ok     |
+| 20200110_174741.dng       | Olumo-Rock\2020\Jan-10-2020_17-47-41_samsung-SM-G975F.dng         | ok     |
+| 20200110_174441.jpg       | Olumo-Rock\2020\Jan-10-2020_17-44-41_samsung-SM-G975F.jpg         | ok     |
+| 20200110_174741.jpg       | Olumo-Rock\2020\Jan-10-2020_17-47-41_samsung-SM-G975F.jpg         | ok     |
+| 20200110_174441.dng       | Olumo-Rock\2020\Jan-10-2020_17-44-41_samsung-SM-G975F.dng         | ok     |
+| 20200110_174443.jpg       | Olumo-Rock\2020\Jan-10-2020_17-44-43_samsung-SM-G975F.jpg         | ok     |
+| 20200110_174738.dng       | Olumo-Rock\2020\Jan-10-2020_17-47-38_samsung-SM-G975F.dng         | ok     |
+| 20200110_174443.dng       | Olumo-Rock\2020\Jan-10-2020_17-44-43_samsung-SM-G975F.dng         | ok     |
+| IMG_1330.jpg              | Olumo-Rock\2019\Nov-17-2019_17-55-36_Apple-iPhone 7.jpg           | ok     |
+| IMG_1331.jpg              | Olumo-Rock\2019\Nov-17-2019_17-55-38_Apple-iPhone 7.jpg           | ok     |
+| IMG_1333.jpg              | Olumo-Rock\2019\Nov-17-2019_17-55-58_Apple-iPhone 7.jpg           | ok     |
+| IMG_1334.jpg              | Olumo-Rock\2019\Nov-17-2019_17-55-59_Apple-iPhone 7.jpg           | ok     |
++---------------------------+-------------------------------------------------------------------+--------+
+Append the -x flag to apply the above changes
+```
+
+Executing the renaming operation produces the following directory structure:
+
+```bash
+$ f2 -r 'Olumo-Rock/{{exif.dt.YYYY}}/{{exif.dt.MMM}}-{{exif.dt.DD}}-{{exif.dt.YYYY}}_{{exif.dt.H}}-{{exif.dt.mm}}-{{exif.dt.ss}}_{{exif.make}}-{{exif.model}}{{ext}}' -x
+$ tree
+.
+└── Olumo-Rock
+    ├── 2018
+    │   ├── Dec-02-2018_09-55-51_samsung-SAMSUNG-SM-G935A.jpg
+    │   ├── Dec-02-2018_09-55-53_samsung-SAMSUNG-SM-G935A.jpg
+    │   ├── Dec-02-2018_09-55-57_samsung-SAMSUNG-SM-G935A.jpg
+    │   ├── Dec-02-2018_09-55-58_samsung-SAMSUNG-SM-G935A.jpg
+    │   ├── Dec-02-2018_09-56-04_samsung-SAMSUNG-SM-G935A.jpg
+    │   ├── Dec-02-2018_09-56-08_samsung-SAMSUNG-SM-G935A.jpg
+    │   ├── Dec-02-2018_09-56-10_samsung-SAMSUNG-SM-G935A.jpg
+    │   └── Dec-02-2018_09-56-11_samsung-SAMSUNG-SM-G935A.jpg
+    ├── 2019
+    │   ├── Aug-13-2019_12-08-28_samsung-SM-G975F.jpg
+    │   ├── Aug-13-2019_12-08-32_samsung-SM-G975F.jpg
+    │   ├── Aug-13-2019_12-08-38_samsung-SM-G975F.jpg
+    │   ├── Aug-13-2019_12-08-41_samsung-SM-G975F.jpg
+    │   ├── Aug-13-2019_12-08-54_samsung-SM-G975F.jpg
+    │   ├── Aug-13-2019_12-09-08_samsung-SM-G975F.jpg
+    │   ├── Aug-13-2019_12-09-13_samsung-SM-G975F.jpg
+    │   ├── Aug-13-2019_12-30-12_samsung-SM-G975F.jpg
+    │   ├── Aug-13-2019_12-31-15_samsung-SM-G975F.jpg
+    │   ├── Aug-13-2019_12-31-21_samsung-SM-G975F.jpg
+    │   ├── Nov-15-2019_17-01-45_Apple-iPhone 7.dng
+    │   ├── Nov-15-2019_17-01-54_Apple-iPhone 7.dng
+    │   ├── Nov-15-2019_17-02-51_Apple-iPhone 7.dng
+    │   ├── Nov-15-2019_17-02-52_Apple-iPhone 7.dng
+    │   ├── Nov-15-2019_17-30-33_Apple-iPhone 7.dng
+    │   ├── Nov-15-2019_17-40-16_Apple-iPhone 7.dng
+    │   ├── Nov-15-2019_17-40-17_Apple-iPhone 7.dng
+    │   ├── Nov-15-2019_17-40-18_Apple-iPhone 7.dng
+    │   ├── Nov-15-2019_17-40-26_Apple-iPhone 7.dng
+    │   ├── Nov-17-2019_17-55-36_Apple-iPhone 7.jpg
+    │   ├── Nov-17-2019_17-55-38_Apple-iPhone 7.jpg
+    │   ├── Nov-17-2019_17-55-58_Apple-iPhone 7.jpg
+    │   └── Nov-17-2019_17-55-59_Apple-iPhone 7.jpg
+    └── 2020
+        ├── Jan-10-2020_17-44-39_samsung-SM-G975F.jpg
+        ├── Jan-10-2020_17-44-41_samsung-SM-G975F.dng
+        ├── Jan-10-2020_17-44-41_samsung-SM-G975F.jpg
+        ├── Jan-10-2020_17-44-43_samsung-SM-G975F.dng
+        ├── Jan-10-2020_17-44-43_samsung-SM-G975F.jpg
+        ├── Jan-10-2020_17-47-38_samsung-SM-G975F.dng
+        ├── Jan-10-2020_17-47-38_samsung-SM-G975F.jpg
+        ├── Jan-10-2020_17-47-41_samsung-SM-G975F.dng
+        └── Jan-10-2020_17-47-41_samsung-SM-G975F.jpg
+```
