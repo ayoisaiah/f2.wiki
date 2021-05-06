@@ -123,7 +123,7 @@ Executing the renaming operation produces the following directory structure:
 
 ```bash
 $ f2 -r 'Olumo-Rock/{{exif.dt.YYYY}}/{{exif.dt.MMM}}-{{exif.dt.DD}}-{{exif.dt.YYYY}}_{{exif.dt.H}}-{{exif.dt.mm}}-{{exif.dt.ss}}_{{exif.make}}-{{exif.model}}{{ext}}' -x
-$ tree
+$ wsl tree
 .
 └── Olumo-Rock
     ├── 2018
