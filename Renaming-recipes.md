@@ -1,5 +1,7 @@
 This document presents several ways in which F2 may be utilised to perform a bulk renaming operation.
 
+![F2 can utilise ID3 attributes to organise music files](https://ik.imagekit.io/turnupdev/f2-id3-example_Esb--IK6A.png?tr:q-100)
+
 ## Basic find and replace
 
 Replace all instances of `Screenshot` in the current directory with `Image`:
@@ -227,7 +229,7 @@ More details on how to customise the indexing (such as the number to start from,
 
 ## Ignore cases
 
-Use the `-i` or `--ignore-case` flag:
+F2 is case sensitive by default, but the `-i` or `--ignore-case` flag can be used to make it insensitive to letter cases:
 
 ```bash
 $ f2 -f 'jpeg' -r 'jpg' -i
@@ -242,7 +244,7 @@ $ f2 -f 'jpeg' -r 'jpg' -i
 
 ## Use regex capture variables
 
-Regex capture variables are supported:
+[Regex](https://github.com/ayoisaiah/f2/wiki/Regular-expressions) capture variables are supported:
 
 ```bash
 $ f2 -f '.* S(\d+).E(\d+).*.(mp4)' -r 'S$1 E$2.$3'
@@ -268,12 +270,16 @@ $ f2 -f '(\w+) \((\d+)\).(\w+)' -r '$2-$1.$3'
 
 ## Directories are auto created if necessary
 
+If a path separator (`/` in all OSes and `\` in Windows only) is present in the replacement string, it will be treated as a path with the last portion being the file or directory name.
+
 Assuming the following directory:
 
 ```bash
 $ ls
 x-y-z.pdf
 ```
+
+Replacing `-` with `/` causes the `x` and `y` directories to be created leaving `z.pdf` as the file name.
 
 ```bash
 $ f2 -f '-' -r '/' -x
@@ -288,7 +294,7 @@ $ f2 -f '-' -r '/' -x
         └── z.pdf
 ```
 
-Also supports the backslash character for separating paths in Windows only.
+The backslash character is also supported (Windows only).
 
 ```bash
 $ ls
@@ -298,3 +304,8 @@ x-y-z.pdf
 ```bash
 $ f2 -f '-' -r '\' -x
 ```
+
+F2 can do so much more than what has been covered above. See the following links to learn more:
+- [Auto-indexing with incrementing integers](https://github.com/ayoisaiah/f2/wiki/Indexing).
+- [String transformation](https://github.com/ayoisaiah/f2/wiki/String-transformation).
+- [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables).
