@@ -71,7 +71,7 @@ Assuming the image files in a directory are taken in the same location but at di
 Let's rename the files using [Exif variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables#exif-variables) so that they conform to this structure: `<location>/<year>/<month-day-year>_<time>_<camera maker>-<camera model>.<extension>`
 
 ```bash
-$ f2 -r 'Olumo-Rock/{{exif.dt.YYYY}}/{{exif.dt.MMM}}-{{exif.dt.DD}}-{{exif.dt.YYYY}}_{{exif.dt.H}}-{{exif.dt.mm}}-{{exif.dt.ss}}_{{exif.make}}-{{exif.model}}{{ext}}'
+$ f2 -r 'Olumo-Rock/{{x.dt.YYYY}}/{{x.dt.MMM}}-{{x.dt.DD}}-{{x.dt.YYYY}}_{{x.dt.H}}-{{x.dt.mm}}-{{x.dt.ss}}_{{x.make}}-{{x.model}}{{ext}}'
 +---------------------------+-------------------------------------------------------------------+--------+
 |           INPUT           |                              OUTPUT                               | STATUS |
 +---------------------------+-------------------------------------------------------------------+--------+
@@ -122,7 +122,7 @@ Append the -x flag to apply the above changes
 Executing the renaming operation produces the following directory structure:
 
 ```bash
-$ f2 -r 'Olumo-Rock/{{exif.dt.YYYY}}/{{exif.dt.MMM}}-{{exif.dt.DD}}-{{exif.dt.YYYY}}_{{exif.dt.H}}-{{exif.dt.mm}}-{{exif.dt.ss}}_{{exif.make}}-{{exif.model}}{{ext}}' -x
+$ f2 -r 'Olumo-Rock/{{x.dt.YYYY}}/{{x.dt.MMM}}-{{x.dt.DD}}-{{x.dt.YYYY}}_{{x.dt.H}}-{{x.dt.mm}}-{{x.dt.ss}}_{{x.make}}-{{x.model}}{{ext}}' -x
 $ wsl tree
 .
 └── Olumo-Rock
