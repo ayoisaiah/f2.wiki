@@ -13,12 +13,15 @@
    <a href="https://github.com/ayoisaiah/f2/releases/"><img src="https://img.shields.io/github/release/ayoisaiah/f2.svg" alt="Latest release"></a>
 </p>
 
+<img src="https://ik.imagekit.io/turnupdev/f2-demo_tnCZlpBrkhX.gif?tr:q-100" alt="F2 in action on Ubuntu Linux">
+
 ## Documentation
 
 - [Installation](https://github.com/ayoisaiah/f2/wiki/Installation)
 - [Command-line options](https://github.com/ayoisaiah/f2/wiki/Command-line-options)
 - [Usage examples](https://github.com/ayoisaiah/f2/wiki/Renaming-Recipes)
 - [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables)
+- [Auto-indexing](https://github.com/ayoisaiah/f2/wiki/Indexing)
 
 ## Troubleshooting
 
