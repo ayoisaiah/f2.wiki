@@ -30,7 +30,7 @@ $ tree
 Here's the command to rename the files and the output:
 
 ```bash
-$ f2 -f '.*' -r "unsplash-image-%03d" -ex
+$ f2 -r "unsplash-image-%03d" -e -x
 +-------------------------------------------+-------------------------+-------------------------+
 |                   INPUT                   |         OUTPUT          |         STATUS          |
 +-------------------------------------------+-------------------------+-------------------------+
@@ -101,5 +101,7 @@ $ tree
 ```
 
 **Note that**:
-- The undo operation must be performed in the same directory as the original renaming operation.
+- The undo command must be executed in the same directory as the original renaming operation.
 - You can only undo an operation once. You cannot undo an "undo operation", but you can always repeat the original renaming command.
+
+[Learn more about how undo works](https://github.com/ayoisaiah/f2/wiki/Undoing-a-renaming-operation).
