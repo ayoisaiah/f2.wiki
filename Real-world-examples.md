@@ -66,7 +66,7 @@ Here's the result:
 
 Assuming the image files in a directory are taken in the same location but at different times and using different cameras, we can organise them by the location name, year, and use a consistent naming scheme for the files.
 
-![Current working state of directory](hhttps://ik.imagekit.io/turnupdev/f2-demo-images-1_1__UtDeTQmo6_.png?tr:q-100)
+![Current working state of directory](https://ik.imagekit.io/turnupdev/f2-demo-images-1_1__UtDeTQmo6_.png?tr:q-100)
 
 Let's rename the files so that they conform to this structure: `<location>/<year>/<month-day-year>_<time>_<camera maker>-<camera model>.<extension>`
 
