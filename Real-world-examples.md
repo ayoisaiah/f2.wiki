@@ -1,6 +1,6 @@
 ## Batch-rename music files using ID3 tags
 
-You may want to rename music files in one folder with meaningful and identifiable title or you may want to organise them by album or artist. With F2, this task is so easy because it allows you to utilise [ID3 tags](https://github.com/ayoisaiah/f2/wiki/Built-in-variables#id3-variables) in the new file name. In this example, we'll organise the audio files in a folder into the following directory structure: `artist/album/track`.
+You may want to rename music files in one folder with meaningful and identifiable title or you may want to organise them by album or artist. With F2, this task is so easy because it allows you to utilise [ID3 variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables#id3-variables) in the new file name. In this example, we'll organise the audio files in a folder into the following directory structure: `artist/album/track`.
 
 First, let's see the current state of the working directory:
 
@@ -68,7 +68,7 @@ Assuming the image files in a directory are taken in the same location but at di
 
 ![Current working state of directory](https://ik.imagekit.io/turnupdev/f2-demo-images-1_1__UtDeTQmo6_.png?tr:q-100)
 
-Let's rename the files so that they conform to this structure: `<location>/<year>/<month-day-year>_<time>_<camera maker>-<camera model>.<extension>`
+Let's rename the files using [Exif variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables#exif-variables) so that they conform to this structure: `<location>/<year>/<month-day-year>_<time>_<camera maker>-<camera model>.<extension>`
 
 ```bash
 $ f2 -r 'Olumo-Rock/{{exif.dt.YYYY}}/{{exif.dt.MMM}}-{{exif.dt.DD}}-{{exif.dt.YYYY}}_{{exif.dt.H}}-{{exif.dt.mm}}-{{exif.dt.ss}}_{{exif.make}}-{{exif.model}}{{ext}}'
