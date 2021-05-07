@@ -201,3 +201,5 @@ $ f2 -f 'go' -r '{{hash.md5}}_{{hash.sha1}}_{{f}}' -e
 | go.sum | 665d2776064448f882a592814ac62447_43c73785e3c06b2b06b857dd600d5ffabdc81eb3_go.sum | ok     |
 +--------+----------------------------------------------------------------------------------+--------+
 ```
+
+If you need something more than what the built-in variables offer, check out the [exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables).
