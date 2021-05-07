@@ -1,3 +1,21 @@
+## Identify downloaded books easily
+
+F2 can help your organise your books by author or title thanks to [exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables). In this example, books downloaded from [Project Gutenberg](https://www.gutenberg.org/) are given new identifiable names.
+
+Below is an image of the current working directory. The books are currently named according to their IDs on Project Gutenberg but this is not ideal because it makes it difficult to select a specific book.
+
+![Current working directory](https://ik.imagekit.io/turnupdev/f2-demo-books-1_yzaihAe8Xcc.png?tr:q-100)
+
+It's easy to rename all the files using their respective titles and authors in the new file names:
+
+```bash
+$ f2 -r '{{xt.Title}} by {{xt.Creator}}{{ext}}' -x
+```
+
+The aftermath:
+
+![EPUB files renamed with F2](https://ik.imagekit.io/turnupdev/f2-demo-books-2_K20poTQhCf.png?tr:q-100)
+
 ## Batch-rename music files using ID3 tags
 
 You may want to rename music files in one folder with meaningful and identifiable title or you may want to organise them by album or artist. With F2, this task is so easy because it allows you to utilise [ID3 variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables#id3-variables) in the new file name. In this example, we'll organise the audio files in a folder into the following directory structure: `artist/album/track`.
