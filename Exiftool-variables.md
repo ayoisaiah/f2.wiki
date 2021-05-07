@@ -47,7 +47,6 @@ $ f2 -r '{{xt.Title}} - {{xt.Creator}}{{ext}}'
 +----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------+
 |                                   INPUT                                    |                                  OUTPUT                                   | STATUS |
 +----------------------------------------------------------------------------+---------------------------------------------------------------------------+--------+
-| 1984-george-orwell.epub                                                    | 1984 George Orwell - George Orwell.epub                                   | ok     |
 | A Journey to the Centre of the Earth by Jules Verne.epub                   | A Journey to the Centre of the Earth - Jules Verne.epub                   | ok     |
 | Benjamin Hoff - The Te of Piglet-Penguin (Non-Classics) (1993).epub        | The Te of Piglet - Benjamin Hoff.epub                                     | ok     |
 | bunyan-pilgrim-s-progress.epub                                             | The Pilgrim's Progress - John Bunyan.epub                                 | ok     |
