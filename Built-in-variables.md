@@ -124,9 +124,12 @@ Currently supported variables:
 - `et`: The exposure time (e.g. `1/400`) which is outputted as `1_400`.
 - `wh`: The image dimensions (e.g 4032x3024).
 - `fnum`: The aperture (e.g. 1.6).
-- `fl`: The focal length of the lens (e.g 52)
-- `dt`: The image creation date. This must be combined with a date token
-(e.g `{{exif.dt.YYYY}}`).
+- `fl`: The focal length of the lens (e.g 52).
+- `soft`: The software (e.g. Adobe Lightroom).
+- `fl35`: The 35mm equivalent focal length.
+- `lat`: The latitude.
+- `lon`: The longitude.
+- `dt`: The image creation date. This must be combined with a date token (e.g `{{exif.dt.YYYY}}`).
 
 ### Example
 
