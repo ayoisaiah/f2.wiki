@@ -22,6 +22,7 @@
 - [Usage examples](https://github.com/ayoisaiah/f2/wiki/Renaming-Recipes)
 - [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables)
 - [Auto-indexing](https://github.com/ayoisaiah/f2/wiki/Indexing)
+- [Exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables)
 
 ## Troubleshooting
 
