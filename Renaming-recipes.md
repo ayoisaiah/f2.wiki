@@ -305,7 +305,32 @@ x-y-z.pdf
 $ f2 -f '-' -r '\' -x
 ```
 
+## Filter out matches
+
+F2 provides the `--exclude` or `-E` flag for the excluding files that would have been matched with the find pattern. This allows you to drill down your search as specifically as possible. Assuming the following directory:
+
+```bash
+$ ls
+bike.jpeg  bike.json  index.yml  proraw.dng  proraw_exiftool.json  proraw.json  tractor-raw.cr2  tractor-raw.json
+```
+
+How do you select the all image files while excluding the JSON and YML files? One way is through the `--exclude` flag as shown below:
+
+```bash
+$ f2 -r "{{x.make}}_{{x.model}}{{ext}}" -E 'json' -E 'yml'
++-----------------+---------------------------------+--------+
+|      INPUT      |             OUTPUT              | STATUS |
++-----------------+---------------------------------+--------+
+| bike.jpeg       | samsung_SM-G975F.jpeg           | ok     |
+| proraw.dng      | Apple_iPhone 12 Pro Max.dng     | ok     |
+| tractor-raw.cr2 | Canon_Canon EOS 5D Mark III.cr2 | ok     |
++-----------------+---------------------------------+--------+
+```
+
+Omitting the `--find` flag causes F2 to match every single file in the directory, but the `-E` flag above then filters out the files containing `json` and `yml` so that all that's left are the image files.
+
 F2 can do so much more than what has been covered above. See the following links to learn more:
 - [Auto-indexing with incrementing integers](https://github.com/ayoisaiah/f2/wiki/Indexing).
 - [String transformation](https://github.com/ayoisaiah/f2/wiki/String-transformation).
 - [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables).
+- [Exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables).
