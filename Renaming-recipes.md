@@ -330,7 +330,7 @@ $ f2 -r "{{x.make}}_{{x.model}}{{ext}}" -E 'json' -E 'yml'
 Omitting the `--find` flag causes F2 to match every single file in the directory, but the `-E` flag above then filters out the files containing `json` and `yml` so that all that's left are the image files.
 
 F2 can do so much more than what has been covered above. See the following links to learn more:
-- [Auto-indexing with incrementing integers](https://github.com/ayoisaiah/f2/wiki/Indexing).
-- [String transformation](https://github.com/ayoisaiah/f2/wiki/String-transformation).
-- [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables).
-- [Exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables).
+- [Auto-indexing with incrementing integers](https://github.com/ayoisaiah/f2/wiki/Indexing)
+- [String transformation](https://github.com/ayoisaiah/f2/wiki/String-transformation)
+- [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables)
+- [Exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables)
