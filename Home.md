@@ -23,6 +23,7 @@
 - [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables)
 - [Auto-indexing](https://github.com/ayoisaiah/f2/wiki/Indexing)
 - [Exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables)
+- [String transformation](https://github.com/ayoisaiah/f2/wiki/String-transformation)
 
 ## Troubleshooting
 
