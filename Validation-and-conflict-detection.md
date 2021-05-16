@@ -130,7 +130,33 @@ $ f2 -f 'f2.exe' -r 'f2:.msi' -F
 +--------+--------+--------+
 ```
 
-#### 5. Target path exceeds maximum allowed length
+#### 5. Target path contains trailing periods in file or sub directory name (Windows only)
+
+Windows does not allow trailing periods in a file name or directory name they are auto detected as problems:
+
+```bash
+$ f2 -f '(go).*' -r '$1..\{{f}}{{ext}}'
++--------+-------------+--------------------------------------+
+| INPUT  |   OUTPUT    |                STATUS                |
++--------+-------------+--------------------------------------+
+| go.mod | go..\go.mod | ❌ [trailing periods are prohibited] |
+| go.sum | go..\go.sum | ❌ [trailing periods are prohibited] |
++--------+-------------+--------------------------------------+
+```
+
+Using the `-F` option strips the trailing periods from all subpaths:
+
+```bash
+$ f2 -f '(go).*' -r '$1../{{f}}{{ext}}' -F
++--------+-----------+--------+
+| INPUT  |  OUTPUT   | STATUS |
++--------+-----------+--------+
+| go.mod | go\go.mod | ok     |
+| go.sum | go\go.sum | ok     |
++--------+-----------+--------+
+```
+
+#### 6. Target path exceeds maximum allowed length
 
 The `-F` flag will strip characters from the end of the destination path until its length no longer exceeds the maximum allowed number.
 
