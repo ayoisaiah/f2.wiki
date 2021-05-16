@@ -147,7 +147,7 @@ $ f2 -f '(go).*' -r '$1..\{{f}}{{ext}}'
 Using the `-F` option strips the trailing periods from all subpaths:
 
 ```bash
-$ f2 -f '(go).*' -r '$1../{{f}}{{ext}}' -F
+$ f2 -f '(go).*' -r '$1..\{{f}}{{ext}}' -F
 +--------+-----------+--------+
 | INPUT  |  OUTPUT   | STATUS |
 +--------+-----------+--------+
