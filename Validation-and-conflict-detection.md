@@ -4,6 +4,7 @@ F2 tries to prevent common renaming problems by analysing the target destination
 * Target destination contains forbidden characters (varies based on the operating system).
 * Target destination already exists on the file system.
 * Target name exceeds the maximum allowed length (260 characters in windows, and 255 bytes on Linux and macOS).
+* Target destination contains trailing periods in any of the sub paths (Windows only).
 * Target destination is empty.
 
 When a problem is discovered, the renaming operation fails and all the problematic items are listed out for inspection. The renaming operation cannot proceed unless the errors are fixed.
