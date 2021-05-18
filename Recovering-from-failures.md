@@ -52,7 +52,7 @@ $ f2 -r "unsplash-image-%03d" -e -x
 Some files could not be renamed. To revert the changes, run: f2 -u.
 ```
 
-If an error is detected (as above), the entire renaming operation is printed out with the successes above and failures below. The directory now looks like this:
+If an error is detected while renaming a file (as above), the entire renaming operation is printed out with the successes above and failures below. The directory now looks like this:
 
 ```bash
 $ tree
