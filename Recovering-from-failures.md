@@ -1,12 +1,12 @@
-F2's [validation process](https://github.com/ayoisaiah/f2/wiki/Validation-and-conflict-detection) should prevent the most common conflicts for any renaming operation. Despite these checks, the renaming operation may still fail for any of the following reasons:
+F2's [validation process](https://github.com/ayoisaiah/f2/wiki/Validation-and-conflict-detection) should prevent the most common failures for any renaming operation. Despite these checks, the renaming a file or directory may still fail for any of the following reasons:
 
 * The source file is being used by another program.
-* The source file does not exist due to it being moved or changed in another program.
+* The source file no longer exists due to it being moved or changed in another program.
 * Insufficient permissions to rename the file.
 
-If the renaming of a file fails, the operation is not halted. Rather, the program will proceed to the next file in the list. All the failed renaming operations are aggregated and presented at the end of the process along with the reason why they failed.
+When the renaming of a file fails, the entire operation is not halted. Rather, the program will proceed to the next file in the list. All the failed renaming operations are aggregated and presented at the end of the process along with the reason why they failed.
 
-Here's an example that attempts to rename the following jpeg files in a directory. A few of these files have been made immutable through the `chattr +i <filename>` command so that the renaming operation fails for those files.
+Here's an example that attempts to rename the following jpeg files in a directory. A few of these files have been made immutable through the `chattr +i <filename>` command on Linux so that the renaming operation fails for those files.
 
 ```bash
 $ tree
