@@ -4,16 +4,16 @@ F2 provides options for transforming file names in a variety of ways. For exampl
 
 Here's what you need to use in the replacement string:
 
-* `\Tcu` for UPPERCASE.
-* `\Tcl` for lowercase.
-* `\Tct` for Title Case. Note that this converts all the characters to lowercase first.
+* `{{tr.up}}` for UPPERCASE.
+* `{{tr.lw}}` for lowercase.
+* `{{tr.ti}}` for Title Case. Note that this converts all the characters to lowercase first.
 
 **Examples**
 
 Make all letters lowercase:
 
 ```bash
-$ f2 -f '.*.TXT' -r '\Tcl'
+$ f2 -f '.*.TXT' -r '{{tr.up}}'
 +---------+---------+--------+
 |  INPUT  | OUTPUT  | STATUS |
 +---------+---------+--------+
@@ -27,7 +27,7 @@ $ f2 -f '.*.TXT' -r '\Tcl'
 Make all letters uppercase:
 
 ```bash
-$ f2 -f '.*.txt' -r '\Tcu'
+$ f2 -f '.*.txt' -r '{{tr.up}}'
 +-------------------------------------------------+-------------------------------------------------+--------+
 |                      INPUT                      |                     OUTPUT                      | STATUS |
 +-------------------------------------------------+-------------------------------------------------+--------+
@@ -40,7 +40,7 @@ $ f2 -f '.*.txt' -r '\Tcu'
 Transform each word to title case:
 
 ```bash
-$ f2 -f '^t.*g.' -r '\Tct'
+$ f2 -f '^t.*g.' -r '{{tr.ti}}'
 +-------------------------------------------------+-------------------------------------------------+--------+
 |                      INPUT                      |                     OUTPUT                      | STATUS |
 +-------------------------------------------------+-------------------------------------------------+--------+
@@ -54,16 +54,16 @@ The following set of transformations can help you clean up file names when movin
 
 Here are the available options:
 
-- `\Twin`: Remove characters not allowed in Windows' file names (`<`, `>`, `"`, `:`, `\`, `/`, `|`, `?` and `*`).
-- `\Tmac`: Remove characters not allowed in macOS file names (`:`).
-- `\Td`: Replace diacritics in file names so that `très bien.jpg` becomes `tres bien.jpg`.
+- `{{tr.win}}`: Remove characters not allowed in Windows' file names (`<`, `>`, `"`, `:`, `\`, `/`, `|`, `?` and `*`).
+- `{{tr.mac}}`: Remove characters not allowed in macOS file names (`:`).
+- `{{tr.di}}`: Replace diacritics in file names so that `très bien.jpg` becomes `tres bien.jpg`.
 
 **Examples**
 
 Strip file name of windows forbidden characters:
 
 ```bash
-$ f2 -f 'abc.*' -r '\Twin' -e
+$ f2 -f 'abc.*' -r '{{tr.win}}' -e
 +-----------------+-------------+--------+
 |      INPUT      |   OUTPUT    | STATUS |
 +-----------------+-------------+--------+
@@ -74,7 +74,7 @@ $ f2 -f 'abc.*' -r '\Twin' -e
 Strip file name of macOS forbidden characters:
 
 ```bash
-$ f2 -f 'abc.*' -r '\Tmac' -e
+$ f2 -f 'abc.*' -r '{{tr.mac}}' -e
 +-------------+---------+--------+
 |    INPUT    | OUTPUT  | STATUS |
 +-------------+---------+--------+
@@ -85,7 +85,7 @@ $ f2 -f 'abc.*' -r '\Tmac' -e
 Remove diacritics from file names:
 
 ```bash
-$ f2 -f 'žůžo' -r '\Td'
+$ f2 -f 'žůžo' -r '{{tr.di}}'
 +----------+----------+--------+
 |  INPUT   |  OUTPUT  | STATUS |
 +----------+----------+--------+
