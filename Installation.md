@@ -18,6 +18,22 @@ With `yarn`:
 $ yarn global add @ayoisaiah/f2
 ```
 
+## Debian / Ubuntu based distributions
+
+```bash
+# Download the appropriate deb file for your architecture
+$ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.4/f2_1.6.4_linux_amd64.deb # 64-bit
+$ sudo dpkg -i f2_1.6.4_linux_amd64.deb
+```
+
+## Fedora / CentOS
+
+```bash
+# Download the appropriate rpm file for your architecture
+$ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.4/f2_1.6.4_linux_amd64.rpm # 64-bit
+$ sudo rpm -i f2_1.6.4_linux_amd64.rpm
+```
+
 ## Download pre-compiled binaries
 
 Pre-compiled binaries for Linux, Windows, and macOS on the [releases page](https://github.com/ayoisaiah/f2/releases). Download the file archive for your operating system and architecture, then copy it to your `$PATH`:
@@ -26,10 +42,10 @@ Pre-compiled binaries for Linux, Windows, and macOS on the [releases page](https
 
 ```bash
 # download archive
-$ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.1/f2_1.6.1_linux_amd64.tar.gz
+$ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.4/f2_1.6.4_linux_amd64.tar.gz
 
 # extract archive
-$ tar -xvzf f2_1.6.1_linux_amd64.tar.gz
+$ tar -xvzf f2_1.6.4_linux_amd64.tar.gz
 
 # make binary executable
 $ chmod +x f2
@@ -42,10 +58,10 @@ $ sudo mv f2 /usr/local/bin
 
 ```bash
 # download archive
-$ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.1/f2_1.6.1_darwin_amd64.tar.gz
+$ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.4/f2_1.6.4_darwin_amd64.tar.gz
 
 # extract archive
-$ tar -xvzf f2_1.6.1_darwin_amd64.tar.gz
+$ tar -xvzf f2_1.6.4_darwin_amd64.tar.gz
 
 # make binary executable
 $ chmod +x f2
@@ -60,10 +76,10 @@ Learn how to add a directory to your `$PATH` in Windows [here](https://www.archi
 
 ```bash
 # download archive
-$ curl.exe -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.1/f2_1.6.1_windows_amd64.tar.gz
+$ curl.exe -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.4/f2_1.6.4_windows_amd64.tar.gz
 
 # extract archive
-$ tar -xvzf f2_1.6.1_windows_amd64.tar.gz
+$ tar -xvzf f2_1.6.4_windows_amd64.tar.gz
 
 # move binary a directory in your path
 $ move f2.exe C:\Users\<user>\.bin
