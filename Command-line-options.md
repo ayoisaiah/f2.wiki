@@ -11,7 +11,7 @@ AUTHOR:
    Ayooluwa Isaiah <ayo@freshman.tech>
 
 VERSION:
-   v1.6.1
+   v1.6.5
 
 FLAGS:
      -f, --find <pattern>
@@ -76,6 +76,9 @@ OPTIONS:
      -F, --fix-conflicts 
          Automatically fix conflicts based on predefined rules. Learn more: https://github.com/ayoisaiah/f2/wiki/Validation-and-conflict-detection
      
+      --allow-overwrites 
+         Allow the overwriting of existing files
+     
      -h, --help 
          show help
      
@@ -87,5 +90,4 @@ DOCUMENTATION:
 
 WEBSITE:
   https://github.com/ayoisaiah/f2
-
 ```
