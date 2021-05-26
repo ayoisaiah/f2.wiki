@@ -34,6 +34,13 @@ $ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.5/f2_1.6.5_lin
 $ sudo rpm -i f2_1.6.5_linux_amd64.rpm
 ```
 
+## Scoop
+
+```bash
+$ scoop bucket add ayoisaiah-scoop-bucket https://github.com/ayoisaiah/scoop-bucket
+$ scoop install f2
+```
+
 ## Download pre-compiled binaries
 
 Pre-compiled binaries for Linux, Windows, and macOS on the [releases page](https://github.com/ayoisaiah/f2/releases). Download the file archive for your operating system and architecture, then copy it to your `$PATH`:
