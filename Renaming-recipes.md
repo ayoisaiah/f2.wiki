@@ -2,6 +2,8 @@ This document presents several ways in which F2 may be utilised to perform a bul
 
 ![F2 can utilise ID3 attributes to organise music files](https://ik.imagekit.io/turnupdev/f2-id3-example_Esb--IK6A.png?tr:q-100)
 
+**Important note for Windows users**: Always use double quotes when passing arguments to any flag in Command Prompt (CMD). Powershell users may use single or double quotes.
+
 ## Basic find and replace
 
 Replace all instances of `Screenshot` in the current directory with `Image`:
