@@ -10,6 +10,8 @@ Here are some forms of indexing that can be used:
 - `10%03d5`: The `5` here signifies the step used to increment the numbers so this yields: 010, 015, 020, 025, e.t.c.
 - `%d<1-5,7-8,11>`: The numbers between the angle brackets signify what numbers are to be skipped during the indexing. This yields: 6, 9, 10, 12, e.t.c.
 
+**Important note for Windows users**: Always use double quotes when passing arguments to any flag in the Command Prompt (CMD). Powershell users may use single or double quotes.
+
 ## Examples
 
 ```bash
