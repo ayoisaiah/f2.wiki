@@ -42,7 +42,7 @@ $ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.6/f2_1.6.6_lin
 $ sudo rpm -i f2_1.6.6_linux_amd64.rpm
 ```
 
-## Scoop
+## Scoop (Windows)
 
 ```bash
 $ scoop bucket add ayoisaiah-scoop-bucket https://github.com/ayoisaiah/scoop-bucket
