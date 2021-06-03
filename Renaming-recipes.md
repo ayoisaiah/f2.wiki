@@ -331,6 +331,38 @@ $ f2 -r "{{x.make}}_{{x.model}}{{ext}}" -E 'json' -E 'yml'
 
 Omitting the `--find` flag causes F2 to match every single file in the directory, but the `-E` flag above then filters out the files containing `json` and `yml` so that all that's left are the image files.
 
+## Multiple find and replace operations
+
+With F2, you can chain as many find and replace operations as you want. This makes it easy to selectively replace different aspects of file names. The first find and replace combo selects the pool of files that will be worked on, while subsequent ones act on the results of the previous one. If that sounds confusing, this short example should clarify the concept.
+
+```bash
+$ ls
+abc_test.txt 123_test.txt
+
+$ f2 -f '_test' -r '' -f 'abc' -r '{{tr.up}}'
++--------------+---------+--------+
+|    INPUT     | OUTPUT  | STATUS |
++--------------+---------+--------+
+| 123_test.txt | 123.txt | ok     |
+| abc_test.txt | ABC.txt | ok     |
++--------------+---------+--------+
+```
+
+The first find and replace operation removes "_test" from matching file names, while the second finds "abc" in the resulting names and [transforms](https://github.com/ayoisaiah/f2/wiki/String-transformation) it to uppercase. You can chain as many operations as you like, and only the first `--find` flag is compulsory. If the `--find` flag for subsequent operations are omitted, it matches all the files and defaults to the entire file name.
+
+```bash
+$ f2 -f '_test' -r '' -r '{{tr.up}}'
++--------------+---------+--------+
+|    INPUT     | OUTPUT  | STATUS |
++--------------+---------+--------+
+| 123_test.txt | 123.TXT | ok     |
+| abc_test.txt | ABC.TXT | ok     |
++--------------+---------+--------+
+Append the -x flag to apply the above changes
+```
+
+---
+
 F2 can do so much more than what has been covered above. See the following links to learn more:
 - [Auto-indexing with incrementing integers](https://github.com/ayoisaiah/f2/wiki/Indexing)
 - [String transformation](https://github.com/ayoisaiah/f2/wiki/String-transformation)
