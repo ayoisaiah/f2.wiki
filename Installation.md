@@ -28,16 +28,18 @@ $ yay -S f2-bin
 
 ## Debian / Ubuntu based distributions
 
+Download the appropriate deb file for your system architecture from the [releases page](https://github.com/ayoisaiah/f2/releases/):
+
 ```bash
-# Download the appropriate deb file for your architecture
 $ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.6/f2_1.6.6_linux_amd64.deb # 64-bit
 $ sudo dpkg -i f2_1.6.6_linux_amd64.deb
 ```
 
 ## Fedora / CentOS
 
+Download the appropriate rpm file for your system architecture from the [releases page](https://github.com/ayoisaiah/f2/releases/):
+
 ```bash
-# Download the appropriate rpm file for your architecture
 $ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.6.6/f2_1.6.6_linux_amd64.rpm # 64-bit
 $ sudo rpm -i f2_1.6.6_linux_amd64.rpm
 ```
