@@ -18,6 +18,14 @@ With `yarn`:
 $ yarn global add @ayoisaiah/f2
 ```
 
+## Arch Linux
+
+F2 is available on the Arch User Repository:
+
+```bash
+$ yay -S f2-bin
+```
+
 ## Debian / Ubuntu based distributions
 
 ```bash
