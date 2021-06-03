@@ -20,7 +20,7 @@ $ yarn global add @ayoisaiah/f2
 
 ## Arch Linux
 
-F2 is available on the Arch User Repository:
+F2 is available on the [Arch User Repository](https://aur.archlinux.org/packages/f2-bin/):
 
 ```bash
 $ yay -S f2-bin
