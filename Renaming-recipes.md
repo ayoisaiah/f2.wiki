@@ -333,14 +333,14 @@ Omitting the `--find` flag causes F2 to match every single file in the directory
 
 ## Target specific files
 
-Another way to narrow down the find and replace operation to specific files is to list the paths to the desired files directly after all the options. For example, Here's the current directory:
+Another way to narrow down the find and replace operation to specific files is to list the paths to the desired files directly after all the command line options. Assuming the following directory:
 
 ```bash
 $ ls
 sample_flac.flac  sample_flac.json  sample_mp3.json  sample_mp3.mp3  sample_ogg.json  sample_ogg.ogg
 ```
 
-Suppose you want to rename `sample` to `example`, but only on the `sample_flac.flac` and `sample_flac.json` files. You can specify the files that should be matched directly:
+Suppose you want to rename `sample` to `example` but only on the `sample_flac.flac` and `sample_flac.json` files, you can specify the files that should be matched directly:
 
 ```bash
 $ f2 -f "sample" -r "example" sample_flac.flac sample_flac.json
@@ -351,6 +351,8 @@ $ f2 -f "sample" -r "example" sample_flac.flac sample_flac.json
 | sample_flac.json | example_flac.json | ok     |
 +------------------+-------------------+--------+
 ```
+
+When you only specify a list of files as above, the find pattern will only match those set of files even if other files in the current directory match the specified pattern.
 
 ## Multiple find and replace operations
 
