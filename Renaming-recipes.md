@@ -331,6 +331,27 @@ $ f2 -r "{{x.make}}_{{x.model}}{{ext}}" -E 'json' -E 'yml'
 
 Omitting the `--find` flag causes F2 to match every single file in the directory, but the `-E` flag above then filters out the files containing `json` and `yml` so that all that's left are the image files.
 
+## Target specific files
+
+Another way to narrow down the find and replace operation to specific files is to list the paths to the desired files directly after all the options. For example, Here's the current directory:
+
+```bash
+$ ls
+sample_flac.flac  sample_flac.json  sample_mp3.json  sample_mp3.mp3  sample_ogg.json  sample_ogg.ogg
+```
+
+Suppose you want to rename `sample` to `example`, but only on the `sample_flac.flac` and `sample_flac.json` files. You can specify the files that should be matched directly:
+
+```bash
+$ f2 -f "sample" -r "example" sample_flac.flac sample_flac.json
++------------------+-------------------+--------+
+|      INPUT       |      OUTPUT       | STATUS |
++------------------+-------------------+--------+
+| sample_flac.flac | example_flac.flac | ok     |
+| sample_flac.json | example_flac.json | ok     |
++------------------+-------------------+--------+
+```
+
 ## Multiple find and replace operations
 
 With F2, you can chain as many find and replace operations as you want. This makes it easy to selectively replace different aspects of file names. The first find and replace combo selects the pool of files that will be worked on, while subsequent ones act on the results of the previous one. If that sounds confusing, this short example should clarify the concept.
