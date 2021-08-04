@@ -24,6 +24,7 @@
 - [Auto-indexing](https://github.com/ayoisaiah/f2/wiki/Indexing)
 - [Exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables)
 - [String transformation](https://github.com/ayoisaiah/f2/wiki/String-transformation)
+- [Renaming from a CSV file](https://github.com/ayoisaiah/f2/wiki/Renaming-from-a-CSV-file)
 
 ## Troubleshooting
 
