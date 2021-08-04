@@ -9,33 +9,35 @@ F2 tries to prevent common renaming problems by analysing the target destination
 
 When a problem is discovered, the renaming operation fails and all the problematic items are listed out for inspection. The renaming operation cannot proceed unless the errors are fixed.
 
-**Examples**
+## Examples
 
 Target destination already exists:
+
 ```bash
 $ f2 -f 'operation' -r 'validate'
-+---------------------------+--------------------------+--------------------------+
-|           INPUT           |          OUTPUT          |          STATUS          |
-+---------------------------+--------------------------+--------------------------+
-| operation.go              | validate.go              | ❌ [Path already exists] |
-| operation_test.go         | validate_test.go         | ❌ [Path already exists] |
-| operation_unix_test.go    | validate_unix_test.go    | ❌ [Path already exists] |
-| operation_windows_test.go | validate_windows_test.go | ❌ [Path already exists] |
-+---------------------------+--------------------------+--------------------------+
++---------------------------+--------------------------+-------------------------+
+|           INPUT           |          OUTPUT          |          STATUS         |
++---------------------------+--------------------------+-------------------------+
+| operation.go              | validate.go              |   path already exists   |
+| operation_test.go         | validate_test.go         |   path already exists   |
+| operation_unix_test.go    | validate_unix_test.go    |   path already exists   |
+| operation_windows_test.go | validate_windows_test.go |   path already exists   |
++---------------------------+--------------------------+-------------------------+
 ```
 
 Invalid characters error in Windows:
+
 ```bash
 $ f2 -f 'validate' -r 'val>?dat:e' # windows
-+--------------------------+----------------------------+------------------------------------------+
-|          INPUT           |           OUTPUT           |                  STATUS                  |
-+--------------------------+----------------------------+------------------------------------------+
-| validate.go              | val>?dat:e.go              | ❌ [Invalid characters present: (>,?,:)] |
-| validate_darwin_test.go  | val>?dat:e_darwin_test.go  | ❌ [Invalid characters present: (>,?,:)] |
-| validate_test.go         | val>?dat:e_test.go         | ❌ [Invalid characters present: (>,?,:)] |
-| validate_unix_test.go    | val>?dat:e_unix_test.go    | ❌ [Invalid characters present: (>,?,:)] |
-| validate_windows_test.go | val>?dat:e_windows_test.go | ❌ [Invalid characters present: (>,?,:)] |
-+--------------------------+----------------------------+------------------------------------------+
++--------------------------+----------------------------+-----------------------------------------+
+|          INPUT           |           OUTPUT           |                  STATUS                 |
++--------------------------+----------------------------+-----------------------------------------+
+| validate.go              | val>?dat:e.go              |   invalid characters present: (>,?,:)   |
+| validate_darwin_test.go  | val>?dat:e_darwin_test.go  |   invalid characters present: (>,?,:)   |
+| validate_test.go         | val>?dat:e_test.go         |   invalid characters present: (>,?,:)   |
+| validate_unix_test.go    | val>?dat:e_unix_test.go    |   invalid characters present: (>,?,:)   |
+| validate_windows_test.go | val>?dat:e_windows_test.go |   invalid characters present: (>,?,:)   |
++--------------------------+----------------------------+-----------------------------------------+
 ```
 
 ## Auto fixing conflicts
@@ -46,11 +48,11 @@ Fixing each conflict manually can be tedious and time consuming, so F2 provides 
 
 ```bash
 $ f2 -f 'a' -r 'b'
-+-------+--------+--------------------------+
-| INPUT | OUTPUT |          STATUS          |
-+-------+--------+--------------------------+
-| a.txt | b.txt  | ❌ [Path already exists] |
-+-------+--------+--------------------------+
++-------+--------+-------------------------+
+| INPUT | OUTPUT |          STATUS         |
++-------+--------+-------------------------+
+| a.txt | b.txt  |   path already exists   |
++-------+--------+-------------------------+
 ```
 
 Using the `-F` flag will add a number suffix to the target destination to differentiate it from the existing one.
@@ -68,12 +70,12 @@ $ f2 -f "a" -r "b" -F
 
 ```bash
 $ f2 -f 'a|b' -r 'c'
-+-------+--------+-------------------------------------+
-| INPUT | OUTPUT |               STATUS                |
-+-------+--------+-------------------------------------+
-| a.txt | c.txt  | ❌ [Overwriting newly renamed path] |
-| b.txt | c.txt  | ❌ [Overwriting newly renamed path] |
-+-------+--------+-------------------------------------+
++-------+--------+------------------------------------+
+| INPUT | OUTPUT |               STATUS               |
++-------+--------+------------------------------------+
+| a.txt | c.txt  |   overwriting newly renamed path   |
+| b.txt | c.txt  |   overwriting newly renamed path   |
++-------+--------+------------------------------------+
 ```
 
 Using the `-F` flag will add a number suffix to the target destination to differentiate it from the other renamed files.
@@ -92,11 +94,11 @@ $ f2 -f 'a|b' -r 'c' -F
 
 ```bash
 $ f2 -f 'a.txt' # if omitted, -r defaults to an empty string
-+-------+--------+---------------------+
-| INPUT | OUTPUT |       STATUS        |
-+-------+--------+---------------------+
-| a.txt |        | ❌ [Empty filename] |
-+-------+--------+---------------------+
++-------+--------+----------------------+
+| INPUT | OUTPUT |       STATUS         |
++-------+--------+----------------------+
+| a.txt |        |    empty filename    |
++-------+--------+----------------------+
 ```
 Using the `-F` flag will fix the conflict by leaving the file name unchanged.
 
@@ -113,11 +115,11 @@ $ f2 -f 'a.txt' -F
 
 ```bash
 $ f2 -f 'f2.exe' -r 'f2:.msi'
-+--------+---------+--------------------------------------+
-| INPUT  | OUTPUT  |                STATUS                |
-+--------+---------+--------------------------------------+
-| f2.exe | f2:.msi | ❌ [Invalid characters present: (:)] |
-+--------+---------+--------------------------------------+
++--------+---------+-------------------------------------+
+| INPUT  | OUTPUT  |                STATUS               |
++--------+---------+-------------------------------------+
+| f2.exe | f2:.msi |   invalid characters present: (:)   |
++--------+---------+-------------------------------------+
 ```
 
 Using the `-F` flag will remove all the offending characters from the target path.
@@ -137,12 +139,12 @@ Windows does not allow trailing periods in a file name or directory name they ar
 
 ```bash
 $ f2 -f '(go).*' -r '$1..\{{f}}{{ext}}'
-+--------+-------------+--------------------------------------+
-| INPUT  |   OUTPUT    |                STATUS                |
-+--------+-------------+--------------------------------------+
-| go.mod | go..\go.mod | ❌ [trailing periods are prohibited] |
-| go.sum | go..\go.sum | ❌ [trailing periods are prohibited] |
-+--------+-------------+--------------------------------------+
++--------+-------------+-------------------------------------+
+| INPUT  |   OUTPUT    |                STATUS               |
++--------+-------------+-------------------------------------+
+| go.mod | go..\go.mod |   trailing periods are prohibited   |
+| go.sum | go..\go.sum |   trailing periods are prohibited   |
++--------+-------------+-------------------------------------+
 ```
 
 Using the `-F` option strips the trailing periods from all subpaths:
