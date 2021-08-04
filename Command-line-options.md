@@ -11,7 +11,7 @@ AUTHOR:
    Ayooluwa Isaiah <ayo@freshman.tech>
 
 VERSION:
-   v1.6.5
+   v1.6.7
 
 FLAGS:
      -f, --find <pattern>
@@ -24,6 +24,9 @@ FLAGS:
          Undo the last operation performed in the current working directory if possible. Learn more: https://github.com/ayoisaiah/f2/wiki/Undoing-a-renaming-operation
      
 OPTIONS:
+      --csv <csv file>
+         Load a CSV file, and rename according to its contents. File names will be matched according to the content in the first column
+     
      -l, --replace-limit <integer>
          Limit the number of replacements to be made on the file name (replaces all matches if set to 0). Can be set to a negative integer to start replacing from the end of the file name.
      
@@ -72,6 +75,12 @@ OPTIONS:
      
      -H, --hidden 
          Include hidden directories and files in the matches (they are skipped by default). A hidden file or directory is one whose name starts with a period (all operating systems) or one whose hidden attribute is set to true (Windows only)
+     
+     -V, --verbose 
+         Enable verbose output. Each renaming operation will be printed out if this flag is provided.
+     
+      --no-color 
+         Disable coloured output
      
      -F, --fix-conflicts 
          Automatically fix conflicts based on predefined rules. Learn more: https://github.com/ayoisaiah/f2/wiki/Validation-and-conflict-detection
