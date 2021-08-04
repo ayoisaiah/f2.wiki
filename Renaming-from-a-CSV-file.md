@@ -28,7 +28,7 @@ In the above example, F2 assumes that the source files are relative to the curre
 /home/ayo/pics/bike.jpeg,dawes-bicycle.jpg
 ```
 
-F2 will be able to find the files regardless of where you run it from. Keep in mind that only the final part of the path (whether file or directory) is considered for renaming.
+F2 will be able to find the files regardless of where you run it from. Keep in mind that only the final part of the path (whether file or directory) is considered for renaming. If you want to rename directories as well, add the `-d` flag (or `-D` for only directories).
 
 ```
 $pwd
@@ -44,9 +44,9 @@ $ f2 --csv 'file.csv'
 
 If you want to change the location of the output, you can use absolute or relative paths in the second column, but there are some rules:
 
-- If the first column is an absolute path, you must use a relative path in the second.
-- If the first column is a relative path, you may use either absolute or relative paths.
-- If a directory in the second column does not exist, it will be automatically created for you.
+- If the first column is an absolute path, you must use a relative path in the second. The result will be relative to the source path.
+- If the first column is a relative path, you may use either absolute or relative paths in the second.
+- If a directory in the second column does not exist, it will be automatically created for you (as usual).
 
 ```
 /home/ayo/proraw.dng,pics/apple-iphone-12raw.dng
@@ -113,7 +113,7 @@ $ f2 --csv 'input.csv' -f 'bike.jpeg' -r '%03d{{ext}}'
 
 ## Missing source files
 
-If a source file cannot be found, the row will be skipped. If your CSV file contains a header, it will also be skipped in this manner. The first path in the file below will not be found:
+If a source file cannot be found, the row will be skipped. If your CSV file contains a header, it will also be skipped in this manner. The first row in the `input.csv` file below will be skipped:
 
 ```
 /path/to/non-existent/file.png,404.png
@@ -136,7 +136,7 @@ Source file '/path/to/non-existent/file.png' was not found, so row '1' was skipp
 
 ## CSV variables
 
-F2 provides CSV variables for using content in a column in the renaming operation. Here's the structure of the variable: `{{csv.3}}` where 3 is the column number. If you use a variable in the replacement string (or in the second column of the CSV file), it will be substituted with the contents of the column if it exists, or an empty string if it does not exist.
+F2 provides CSV variables for using content in a column in the renaming operation. Here's the syntax of the variable: `{{csv.3}}` where 3 is the column number. If you use a variable in the replacement string (or in the second column of the CSV file), it will be substituted with the contents of the specified column if it exists, or an empty string if it does not exist.
 
 Here's a sample CSV file containing information about a set of podcast files
 
