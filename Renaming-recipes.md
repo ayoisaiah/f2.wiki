@@ -387,7 +387,8 @@ Append the -x flag to apply the above changes
 ---
 
 F2 can do so much more than what has been covered above. See the following links to learn more:
-- [Auto-indexing with incrementing integers](https://github.com/ayoisaiah/f2/wiki/Indexing)
-- [String transformation](https://github.com/ayoisaiah/f2/wiki/String-transformation)
-- [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables)
-- [Exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables)
+- [Auto-indexing with incrementing integers](https://github.com/ayoisaiah/f2/wiki/Indexing).
+- [String transformation](https://github.com/ayoisaiah/f2/wiki/String-transformation).
+- [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables).
+- [Exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables).
+- [Renaming from a CSV file](https://github.com/ayoisaiah/f2/wiki/Renaming-from-a-CSV-file).
