@@ -400,6 +400,55 @@ $ f2 -f '_test' -r '' -r '{{tr.up}}'
 Append the -x flag to apply the above changes
 ```
 
+## Integration with other programs
+
+You can combine F2 with other tools using pipes to pass arguments.
+
+### Usage with find and xargs
+
+**Find files modified before the last 30 days and rename them**
+
+```
+$ find -type f -mtime +30 | xargs f2 -r '{{mtime.YYYY}}-{{mtime.MM}}_{{mtime.DD}}_{{f}}{{ext}}'
++------------------------------------+-----------------------------------------------+--------+
+|               INPUT                |                    OUTPUT                     | STATUS |
++------------------------------------+-----------------------------------------------+--------+
+| distributing-go-binaries.md        | 2021-06_21_distributing-go-binaries.md        | ok     |
+| javascript-calculator.md           | 2020-10_21_javascript-calculator.md           | ok     |
+| migrating-from-google-analytics.md | 2020-10_21_migrating-from-google-analytics.md | ok     |
+| pomodoro.md                        | 2020-10_21_pomodoro.md                        | ok     |
+| simon-game.md                      | 2020-10_21_simon-game.md                      | ok     |
++------------------------------------+-----------------------------------------------+--------+
+```
+
+### Usage with fd
+
+You can use [fd](https://github.com/sharkdp/fd) (`find` alternative) to generate input for F2.
+
+**Find files modified since 2020-04-01 and rename them**
+
+```
+$ fd --change-newer-than '2020-04-01 00:00:00' | f2 -r '{{mtime.YYYY}}-{{mtime.MM}}-{{mtime.DD}}_{{f}}' -e --sortr 'mtime'
++------------------------------------+-----------------------------------------------+--------+
+|               INPUT                |                    OUTPUT                     | STATUS |
++------------------------------------+-----------------------------------------------+--------+
+| javascript-calculator.md           | 2020-10-21_javascript-calculator.md           | ok     |
+| migrating-from-google-analytics.md | 2020-10-21_migrating-from-google-analytics.md | ok     |
+| pomodoro.md                        | 2020-10-21_pomodoro.md                        | ok     |
+| simon-game.md                      | 2020-10-21_simon-game.md                      | ok     |
+| distributing-go-binaries.md        | 2021-06-21_distributing-go-binaries.md        | ok     |
+| philosophy-of-software-design.md   | 2021-07-07_philosophy-of-software-design.md   | ok     |
+| windows-terminal.md                | 2021-07-18_windows-terminal.md                | ok     |
+| typescript-rails.md                | 2021-07-26_typescript-rails.md                | ok     |
+| upload-files-go.md                 | 2021-07-30_upload-files-go.md                 | ok     |
+| rust-coreutils.md                  | 2021-07-31_rust-coreutils.md                  | ok     |
+| first-chrome-extension.md          | 2021-08-01_first-chrome-extension.md          | ok     |
+| linting-go.md                      | 2021-08-01_linting-go.md                      | ok     |
+| fish-shell-3.md                    | 2021-08-01_fish-shell-3.md                    | ok     |
+| mongodb-golang.md                  | 2021-08-06_mongodb-golang.md                  | ok     |
++------------------------------------+-----------------------------------------------+--------+
+```
+
 ---
 
 F2 can do so much more than what has been covered above. See the following links to learn more:
