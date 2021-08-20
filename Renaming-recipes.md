@@ -2,7 +2,23 @@ This document presents several ways in which F2 may be utilised to perform a bul
 
 ![F2 can utilise ID3 attributes to organise music files](https://ik.imagekit.io/turnupdev/f2-id3-example_Esb--IK6A.png?tr:q-100)
 
-**Important note for Windows users**: Always use double quotes when passing arguments to any flag in Command Prompt (CMD). Powershell users may use single or double quotes.
+**Important note for Windows users**: Always use double quotes when passing arguments to any flag in Command Prompt (CMD). PowerShell users may use single or double quotes.
+
+## General usage
+
+```
+$ f2 FLAGS [OPTIONS] [PATHS TO FILES OR DIRECTORIES]
+```
+
+- When using F2, you must provide one of the `-f`, `-u`, `-r`, or `--csv` flags. The other flags are optional (see `f2 -h`).
+
+- F2 defaults to searching the current directory by default. You can change this by providing one or more paths to files and directories after all the options, and this can be relative or absolute paths. 
+
+```
+$ f2 -f 'a' -r 'b' paths/to/dir paths/to/file.txt
+```
+
+- F2 runs in dry run mode by default. To execute the renaming operation, you must include the `-x` or `--exec` option.
 
 ## Basic find and replace
 
@@ -19,7 +35,7 @@ $ f2 -f 'Screenshot' -r 'Image'
 +--------------------+---------------+--------+
 ```
 
-By default, arguments to `--find` are treated as regular expressions. Use `-s` or `--string-mode` to disable regex. This helps when replacing filenames with characters that have a special meaning in regex such as `- . { } ( [ ] )`.
+By default, arguments to `-f` or `--find` are treated as regular expressions. Use `-s` or `--string-mode` to disable regex. This helps when replacing filenames with characters that have a special meaning in regex such as `- . { } ( [ ] )`.
 
 **Regex enabled**:
 
@@ -382,6 +398,55 @@ $ f2 -f '_test' -r '' -r '{{tr.up}}'
 | abc_test.txt | ABC.TXT | ok     |
 +--------------+---------+--------+
 Append the -x flag to apply the above changes
+```
+
+## Integration with other programs
+
+You can combine F2 with other tools using pipes to pass arguments.
+
+### Usage with find and xargs
+
+**Find files modified before the last 30 days and rename them**
+
+```
+$ find -type f -mtime +30 | xargs f2 -r '{{mtime.YYYY}}-{{mtime.MM}}_{{mtime.DD}}_{{f}}{{ext}}'
++------------------------------------+-----------------------------------------------+--------+
+|               INPUT                |                    OUTPUT                     | STATUS |
++------------------------------------+-----------------------------------------------+--------+
+| distributing-go-binaries.md        | 2021-06_21_distributing-go-binaries.md        | ok     |
+| javascript-calculator.md           | 2020-10_21_javascript-calculator.md           | ok     |
+| migrating-from-google-analytics.md | 2020-10_21_migrating-from-google-analytics.md | ok     |
+| pomodoro.md                        | 2020-10_21_pomodoro.md                        | ok     |
+| simon-game.md                      | 2020-10_21_simon-game.md                      | ok     |
++------------------------------------+-----------------------------------------------+--------+
+```
+
+### Usage with fd
+
+You can use [fd](https://github.com/sharkdp/fd) (`find` alternative) to generate input for F2.
+
+**Find files modified since 2020-04-01 and rename them**
+
+```
+$ fd --change-newer-than '2020-04-01 00:00:00' | f2 -r '{{mtime.YYYY}}-{{mtime.MM}}-{{mtime.DD}}_{{f}}' -e --sortr 'mtime'
++------------------------------------+-----------------------------------------------+--------+
+|               INPUT                |                    OUTPUT                     | STATUS |
++------------------------------------+-----------------------------------------------+--------+
+| javascript-calculator.md           | 2020-10-21_javascript-calculator.md           | ok     |
+| migrating-from-google-analytics.md | 2020-10-21_migrating-from-google-analytics.md | ok     |
+| pomodoro.md                        | 2020-10-21_pomodoro.md                        | ok     |
+| simon-game.md                      | 2020-10-21_simon-game.md                      | ok     |
+| distributing-go-binaries.md        | 2021-06-21_distributing-go-binaries.md        | ok     |
+| philosophy-of-software-design.md   | 2021-07-07_philosophy-of-software-design.md   | ok     |
+| windows-terminal.md                | 2021-07-18_windows-terminal.md                | ok     |
+| typescript-rails.md                | 2021-07-26_typescript-rails.md                | ok     |
+| upload-files-go.md                 | 2021-07-30_upload-files-go.md                 | ok     |
+| rust-coreutils.md                  | 2021-07-31_rust-coreutils.md                  | ok     |
+| first-chrome-extension.md          | 2021-08-01_first-chrome-extension.md          | ok     |
+| linting-go.md                      | 2021-08-01_linting-go.md                      | ok     |
+| fish-shell-3.md                    | 2021-08-01_fish-shell-3.md                    | ok     |
+| mongodb-golang.md                  | 2021-08-06_mongodb-golang.md                  | ok     |
++------------------------------------+-----------------------------------------------+--------+
 ```
 
 ---
