@@ -1,4 +1,4 @@
-F2 makes it really easy to revert to the previous state after applying a renaming operation on a set of files. A backup file is automatically created for each renaming operation that is performed and stored in the `.f2/backups` directory placed in `/home/<user>/` or `C:\Users\<user>\` on Windows. For example, given the following operation:
+F2 makes it really easy to revert to the previous state after applying a renaming operation on a set of files. A backup file is automatically created for each renaming operation that is performed and stored in the `~/.local/share/f2/backups` directory on Linux, `~/Library/Application Support/f2/backups` on macOS, and `%LOCALAPPDATA%\f2\backups` on Windows. For example, given the following operation:
 
 ```bash
 $ pwd
@@ -30,7 +30,7 @@ Executing the operation will produce a JSON backup file in the user's home direc
 $ pwd
 /home/ayo/dev/demo/bench/images
 $ f2 -f '.*' -r "unsplash-image-%03d" -e -x
-$ ls ~/.f2/backups
+$ ls ~/.local/share/f2/backups
 _home_ayo_dev_demo_bench_images.json
 ```
 
