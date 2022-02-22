@@ -6,19 +6,49 @@ This document presents several ways in which F2 may be utilised to perform a bul
 
 ## General usage
 
-```
-$ f2 FLAGS [OPTIONS] [PATHS TO FILES OR DIRECTORIES]
+```shell
+$ f2 FLAGS [OPTIONS] [PATHS TO FILES OR DIRECTORIES] # normal mode
+$ f2 FIND [REPLACE] [PATHS TO FILES OR DIRECTORIES...] # simple mode
 ```
 
-- When using F2, you must provide one of the `-f`, `-u`, `-r`, or `--csv` flags. The other flags are optional (see `f2 -h`).
+- When using F2 in normal mode, you must provide one of the `-f`, `-u`, `-r`, or `--csv` flags. The other flags are optional (see `f2 -h`).
 
-- F2 defaults to searching the current directory by default. You can change this by providing one or more paths to files and directories after all the options, and this can be relative or absolute paths. 
+- Simple mode (from v1.8.0) is provided for quick find and replace operations.
 
-```
+- F2 defaults to searching the current directory by default. You can change this by providing one or more paths to files and directories after all the options, and this can be relative or absolute paths or a combination of the two.
+
+```shell
 $ f2 -f 'a' -r 'b' paths/to/dir paths/to/file.txt
 ```
 
-- F2 runs in dry run mode by default. To execute the renaming operation, you must include the `-x` or `--exec` option.
+- When in normal mode, F2 runs in dry run mode by default. To execute the renaming operation, you must include the `-x` or `--exec` option.
+
+## Simple mode
+
+Simple mode was introduced in v1.8.0 to make it easy to perform quick find and replace operations without specifying command-line flags.
+
+For example, instead of using the command below to replace 'abc' with '123':
+
+```shell
+$ f2 -f abc -r 123 -x
+```
+
+You can use:
+
+```shell
+$ f2 abc 123
+```
+
+Here's a table showing the differences between normal and simple mode:
+
+| Normal mode | Simple mode |
+| --- | --- |
+| Runs in dry run mode by default | Runs in execute mode only |
+| Respects [F2_DEFAULT_OPTS](https://github.com/ayoisaiah/f2/wiki/Command-line-options#setting-default-options) | Does not support default options |
+| Hidden files and directories are not matched by default | Hidden files and directories are matched by default |
+| Supports command-line options | Does not support command-line options |
+
+Aside from the differences above, the string arguments for find and replace are exactly the same in either mode.
 
 ## Basic find and replace
 
