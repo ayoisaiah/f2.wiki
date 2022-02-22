@@ -43,12 +43,13 @@ Here's a table showing the differences between normal and simple mode:
 
 | Normal mode | Simple mode |
 | --- | --- |
-| Runs in dry run mode by default | Runs in execute mode only |
+| Runs in dry run mode by default | Runs in execute mode only, but prints the changes made |
 | Respects [F2_DEFAULT_OPTS](https://github.com/ayoisaiah/f2/wiki/Command-line-options#setting-default-options) | Does not support default options |
 | Hidden files and directories are not matched by default | Hidden files and directories are matched by default |
 | Supports command-line options | Does not support command-line options |
+| Supports auto fixing conflicts | Does not support auto fixing conflicts |
 
-Aside from the differences above, the string arguments for find and replace are exactly the same in either mode.
+Aside from the differences above, the string arguments for find and replace are exactly the same in either mode. You can also use `f2 -u` to undo an operation regardless of whether normal or simple mode was used.
 
 ## Basic find and replace
 
