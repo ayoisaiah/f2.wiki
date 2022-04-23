@@ -81,8 +81,8 @@ The above variables must be combined with a date token (see below)
 | M | Month as digits without leading zeros for single-digit months | 1 2 ... 11 12 |
 | DDDD | Name of the day of the week | Monday Tuesday ... Saturday Sunday |
 | DDD | Abbreviated name of the day of the week | Mon Tue ... Sat Sun |
-| DD | Day of the week as digit with leading zeros | 01 02 ... 06 07 |
-| D | Day of the week as digit without leading zeros | 1 2 ... 6 7 |
+| DD | Day of the month as digit with leading zeros | 01 02 ... 30 31 |
+| D | Day of the month as digit without leading zeros | 1 2 ... 30 31 |
 | H | 24 Hours clock | 01 02 ... 22 23 |
 | hh | Hours with leading zeros for single-digit hours | 01 02 ... 11 12 |
 | h | Hours without leading zeros for single-digit hours | 1 2 ... 11 12 |
