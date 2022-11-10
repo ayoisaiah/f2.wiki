@@ -1,133 +1,149 @@
-F2 is written in Go, so you can install it through `go install` (requires Go 1.16 or later):
+# Installing F2
 
-```bash
-$ go install github.com/ayoisaiah/f2/cmd/f2@latest
+F2 is available as a standalone binary that doesn't require any dependencies or
+permissions. This means you can start using it by downloading the appropriate
+binary for your operating system and place it in your `$PATH`.
+
+However, several other methods are also provided to ease the installation
+process and handle things like installing the companion man page, shell
+completion files, and handle updates to the program.
+
+Finally, you can also download the source code and build it yourself provided
+that you have Go installed.
+
+## Install from source
+
+Installing F2 from source is easy using the `go install` command (requires Go
+1.19 or later):
+
+```shell
+go install github.com/ayoisaiah/f2/cmd/f2@latest
 ```
 
-## NPM package
+## NPM or Yarn
 
-You can install F2 through its [npm package](https://www.npmjs.com/package/@ayoisaiah/f2):
+If you've set up a Node.js development environment on your machine, you can
+install F2 through its
+[npm package](https://www.npmjs.com/package/@ayoisaiah/f2). It will
+automatically select the correct binary for your system architecture.
 
 With `npm`:
 
-```bash
-$ npm i @ayoisaiah/f2 -g
+```shell
+npm i @ayoisaiah/f2 -g
 ```
 
 With `yarn`:
 
-```bash
-$ yarn global add @ayoisaiah/f2
+```shell
+yarn global add @ayoisaiah/f2
 ```
 
-## Arch Linux
+## Linux distributions
 
-F2 is available on the [Arch User Repository](https://aur.archlinux.org/packages/f2-bin/):
+### Binary downloads
 
-```bash
-$ yay -S f2-bin
-```
+Download the appropriate
+[file archive](https://github.com/ayoisaiah/f2/releases) for your system
+architecture, extract the binary, and copy it to your `$PATH`.
 
-## Debian / Ubuntu based distributions
-
-Download the appropriate deb file for your system architecture from the [releases page](https://github.com/ayoisaiah/f2/releases/):
-
-```bash
-$ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_linux_amd64.deb # 64-bit
-$ sudo dpkg -i f2_1.8.0_linux_amd64.deb
-```
-
-## Fedora / CentOS
-
-Download the appropriate rpm file for your system architecture from the [releases page](https://github.com/ayoisaiah/f2/releases/):
-
-```bash
-$ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_linux_amd64.rpm # 64-bit
-$ sudo rpm -i f2_1.8.0_linux_amd64.rpm
-```
-
-## Scoop (Windows)
-
-```bash
-$ scoop bucket add ayoisaiah-scoop-bucket https://github.com/ayoisaiah/scoop-bucket
-$ scoop install f2
-```
-
-## Download pre-compiled binaries
-
-Pre-compiled binaries for Linux, Windows, and macOS on the [releases page](https://github.com/ayoisaiah/f2/releases). Download the file archive for your operating system and architecture, then copy it to your `$PATH`:
-
-**For Linux**:
-
-```bash
+```shell
 # download archive
-$ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_linux_amd64.tar.gz
+curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_linux_amd64.tar.gz
 
 # extract archive
-$ tar -xvzf f2_1.8.0_linux_amd64.tar.gz
+tar -xvzf f2_1.8.0_linux_amd64.tar.gz
 
 # make binary executable
-$ chmod +x f2
+chmod +x f2
 
 # move binary to path
-$ sudo mv f2 /usr/local/bin
+sudo mv f2 /usr/local/bin
 ```
 
-**For macOS**:
+### Arch Linux
 
-```bash
-# download archive
-$ curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_darwin_amd64.tar.gz
+F2 is available on the
+[Arch User Repository](https://aur.archlinux.org/packages/f2-bin/):
 
-# extract archive
-$ tar -xvzf f2_1.8.0_darwin_amd64.tar.gz
-
-# make binary executable
-$ chmod +x f2
-
-# move binary to path
-$ sudo mv f2 /usr/local/bin
+```shell
+yay -S f2-bin
 ```
 
-**For Windows**:
+### Debian / Ubuntu (and derivatives)
 
-Learn how to add a directory to your `$PATH` in Windows [here](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/).
+Download the appropriate deb file for your system architecture from the
+[releases page](https://github.com/ayoisaiah/f2/releases/) and install it using
+the commands below:
 
-```bash
+```shell
+curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_linux_amd64.deb # 64-bit
+sudo dpkg -i f2_1.8.0_linux_amd64.deb
+```
+
+### Fedora / CentOS
+
+Download the appropriate rpm file for your system architecture from the
+[releases page](https://github.com/ayoisaiah/f2/releases/) and install it using
+the command below:
+
+```shell
+curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_linux_amd64.rpm # 64-bit
+sudo rpm -i f2_1.8.0_linux_amd64.rpm
+```
+
+## Windows
+
+### Binary downloads
+
+Download the appropriate
+[file archive](https://github.com/ayoisaiah/f2/releases) for your system
+architecture, extract the binary, and copy it to your `$PATH`.
+
+```shell
 # download archive
-$ curl.exe -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_windows_amd64.tar.gz
+curl.exe -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_windows_amd64.tar.gz
 
 # extract archive
-$ tar -xvzf f2_1.8.0_windows_amd64.tar.gz
+tar -xvzf f2_1.8.0_windows_amd64.tar.gz
 
 # move binary a directory in your path
-$ move f2.exe C:\Users\<user>\.bin
+move f2.exe C:\Users\<user>\.bin
 ```
 
-## Build from source
+### Using [scoop](https://scoop.sh/)
 
-1. Verify that you have Go v1.16 or later installed:
-
-```bash
-$ go version
-go version go1.16 linux/amd64
+```shell
+scoop bucket add ayoisaiah-scoop-bucket https://github.com/ayoisaiah/scoop-bucket
+scoop install f2
 ```
 
-2. Clone this repository
+## macOS
 
-```bash
-$ git clone https://github.com/ayoisaiah/f2
-$ cd f2
+### Binary downloads
+
+Download the appropriate
+[file archive](https://github.com/ayoisaiah/f2/releases) for your system
+architecture, extract the binary, and copy it to your `$PATH`.
+
+```shell
+# download archive
+curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_darwin_amd64.tar.gz
+
+# extract archive
+tar -xvzf f2_1.8.0_darwin_amd64.tar.gz
+
+# make binary executable
+chmod +x f2
+
+# move binary to path
+sudo mv f2 /usr/local/bin
 ```
 
-3. Build and install binary to `$GOBIN`
+## Binary downloads
 
-```bash
-$ go install ./...
-```
-
-4. Run `f2 --version` to see if it worked
-
-```bash
-$ f2 --version
-```
+Pre-compiled binaries for Linux, Windows, and macOS are available on the
+[GitHub releases page](https://github.com/ayoisaiah/f2/releases). Download the
+file archive for your operating system and architecture, extract the binary, and
+copy it to your `$PATH`. All the commands below assume a 64-bit architecture,
+but 32-bit binaries are also provided for Linux and Windows.

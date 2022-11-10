@@ -1,32 +1,36 @@
-<p align="center">
-   <img src="https://ik.imagekit.io/turnupdev/f2_logo_02eDMiVt7.png" width="250" height="250" alt="f2">
-</p>
+# Introduction
 
-<p align="center">
-   <a href="http://makeapullrequest.com"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat" alt=""></a>
-   <a href="https://github.com/ayoisaiah/F2/actions"><img src="https://github.com/ayoisaiah/F2/actions/workflows/test.yml/badge.svg" alt="Github Actions"></a>
-   <a href="https://golang.org"><img src="https://img.shields.io/badge/Made%20with-Go-1f425f.svg" alt="made-with-Go"></a>
-   <a href="https://goreportcard.com/report/github.com/ayoisaiah/f2"><img src="https://goreportcard.com/badge/github.com/ayoisaiah/f2" alt="GoReportCard"></a>
-   <a href="https://github.com/ayoisaiah/f2"><img src="https://img.shields.io/github/go-mod/go-version/ayoisaiah/f2.svg" alt="Go.mod version"></a>
-   <a href="https://github.com/ayoisaiah/f2/blob/master/LICENCE"><img src="https://img.shields.io/github/license/ayoisaiah/f2.svg" alt="LICENCE"></a>
-   <a href="https://github.com/ayoisaiah/f2/releases/"><img src="https://img.shields.io/github/release/ayoisaiah/f2.svg" alt="Latest release"></a>
-</p>
+![animation_image]()
 
-<img src="https://ik.imagekit.io/turnupdev/f2-demo_tnCZlpBrkhX.gif?tr:q-100" alt="F2 in action on Ubuntu Linux">
+F2 is a powerful tool for bulk renaming files and directories on Linux, macOS,
+and Windows. It aims to ease the process of renaming by providing powerful
+workflows while ensuring each operation is a safe as possible so that you don't
+lose data inadvertently (say by overriding a file), and provides a way to
+correct mistakes or undo an entire operation.
 
-## Documentation
+## What does F2 do differently?
 
-- [Installation](https://github.com/ayoisaiah/f2/wiki/Installation)
-- [Command-line options](https://github.com/ayoisaiah/f2/wiki/Command-line-options)
-- [Usage examples](https://github.com/ayoisaiah/f2/wiki/Renaming-Recipes)
-- [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables)
-- [Auto-indexing](https://github.com/ayoisaiah/f2/wiki/Indexing)
-- [Exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables)
-- [String transformation](https://github.com/ayoisaiah/f2/wiki/String-transformation)
-- [Renaming from a CSV file](https://github.com/ayoisaiah/f2/wiki/Renaming-from-a-CSV-file)
+Compared to similar tools, F2 offers the following advantages:
 
-## Troubleshooting
+- It dry runs by default and presents the changes to be made in an easy to read
+  format so that you can decide whether to proceed or not.
+- It prioritises correctness and safety by ensuring that a renaming operation
+  does not result in conflicts or errors.
+- It validates each renaming operation before executing it, and provides an easy
+  way to automatically fix any detected conflicts.
+- It supports the use of variables to extract information (notably EXIF and ID3
+  data) out of files to give maximum flexibility while renaming.
+- It offers a comprehensive set of renaming options, and scales well from
+  trivial string replacements to more complex operations involving regular
+  expressions.
+- It's super fast and scales well even when dealing with thousands of files.
+- It allows you to revert any renaming operation performed with the program.
+  This means you don't have to worry about making a mistake because you can
+  always get back to the previous state without breaking a sweat.
+- It is well documented so that you won't have to scratch your head while
+  figuring out what you can do with it. Lots of realistic examples are provided
+  to aid comprehension.
 
-- [Validation and conflict detection](https://github.com/ayoisaiah/f2/wiki/Validation-and-conflict-detection)
-- [Undoing a renaming operation](https://github.com/ayoisaiah/f2/wiki/Undoing-a-renaming-operation)
-- [Recovering from failures](https://github.com/ayoisaiah/f2/wiki/Recovering-from-failures)
+## A Tour of F2
+
+[screenshots]

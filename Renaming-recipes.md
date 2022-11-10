@@ -1,62 +1,74 @@
-This document presents several ways in which F2 may be utilised to perform a bulk renaming operation.
+# Find and Replace
+
+This document presents several ways in which F2 may be utilised to perform a
+bulk renaming operation.
 
 ![F2 can utilise ID3 attributes to organise music files](https://ik.imagekit.io/turnupdev/f2-id3-example_Esb--IK6A.png?tr:q-100)
 
-**Important note for Windows users**: Always use double quotes when passing arguments to any flag in Command Prompt (CMD). PowerShell users may use single or double quotes.
+**Important note for Windows users**: Always use double quotes when passing
+arguments to any flag in Command Prompt (CMD). PowerShell users may use single
+or double quotes.
 
 ## General usage
 
 ```shell
-$ f2 FLAGS [OPTIONS] [PATHS TO FILES OR DIRECTORIES] # normal mode
-$ f2 FIND [REPLACE] [PATHS TO FILES OR DIRECTORIES...] # simple mode
+f2 FLAGS [OPTIONS] [PATHS TO FILES OR DIRECTORIES] # normal mode
+f2 FIND [REPLACE] [PATHS TO FILES OR DIRECTORIES...] # simple mode
 ```
 
-- When using F2 in normal mode, you must provide one of the `-f`, `-u`, `-r`, or `--csv` flags. The other flags are optional (see `f2 -h`).
+- When using F2 in normal mode, you must provide one of the `-f`, `-u`, `-r`, or
+  `--csv` flags. The other flags are optional (see `f2 -h`).
 
 - Simple mode (from v1.8.0) is provided for quick find and replace operations.
 
-- F2 defaults to searching the current directory by default. You can change this by providing one or more paths to files and directories after all the options, and this can be relative or absolute paths or a combination of the two.
+- F2 defaults to searching the current directory by default. You can change this
+  by providing one or more paths to files and directories after all the options,
+  and this can be relative or absolute paths or a combination of the two.
 
 ```shell
-$ f2 -f 'a' -r 'b' paths/to/dir paths/to/file.txt
+f2 -f 'a' -r 'b' paths/to/dir paths/to/file.txt
 ```
 
-- When in normal mode, F2 runs in dry run mode by default. To execute the renaming operation, you must include the `-x` or `--exec` option.
+- When in normal mode, F2 runs in dry run mode by default. To execute the
+  renaming operation, you must include the `-x` or `--exec` option.
 
 ## Simple mode
 
-Simple mode was introduced in v1.8.0 to make it easy to perform quick find and replace operations without specifying command-line flags.
+Simple mode was introduced in v1.8.0 to make it easy to perform quick find and
+replace operations without specifying command-line flags.
 
 For example, instead of using the command below to replace 'abc' with '123':
 
 ```shell
-$ f2 -f abc -r 123 -x
+f2 -f abc -r 123 -x
 ```
 
 You can use:
 
 ```shell
-$ f2 abc 123
+f2 abc 123
 ```
 
 Here's a table showing the differences between normal and simple mode:
 
-| Normal mode | Simple mode |
-| --- | --- |
-| Runs in dry run mode by default | Runs in execute mode only, but prints the changes made |
-| Respects [F2_DEFAULT_OPTS](https://github.com/ayoisaiah/f2/wiki/Command-line-options#setting-default-options) | Does not support default options |
-| Hidden files and directories are not matched by default | Hidden files and directories are matched by default |
-| Supports command-line options | Does not support command-line options |
-| Supports auto fixing conflicts | Does not support auto fixing conflicts |
+| Normal mode                                                                                                   | Simple mode                                            |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Runs in dry run mode by default                                                                               | Runs in execute mode only, but prints the changes made |
+| Respects [F2_DEFAULT_OPTS](https://github.com/ayoisaiah/f2/wiki/Command-line-options#setting-default-options) | Does not support default options                       |
+| Hidden files and directories are not matched by default                                                       | Hidden files and directories are matched by default    |
+| Supports command-line options                                                                                 | Does not support command-line options                  |
+| Supports auto fixing conflicts                                                                                | Does not support auto fixing conflicts                 |
 
-Aside from the differences above, the string arguments for find and replace are exactly the same in either mode. You can also use `f2 -u` to undo an operation regardless of whether normal or simple mode was used.
+Aside from the differences above, the string arguments for find and replace are
+exactly the same in either mode. You can also use `f2 -u` to undo an operation
+regardless of whether normal or simple mode was used.
 
 ## Basic find and replace
 
 Replace all instances of `Screenshot` in the current directory with `Image`:
 
 ```bash
-$ f2 -f 'Screenshot' -r 'Image'
+f2 -f 'Screenshot' -r 'Image'
 +--------------------+---------------+--------+
 |       INPUT        |    OUTPUT     | STATUS |
 +--------------------+---------------+--------+
@@ -66,12 +78,15 @@ $ f2 -f 'Screenshot' -r 'Image'
 +--------------------+---------------+--------+
 ```
 
-By default, arguments to `-f` or `--find` are treated as regular expressions. Use `-s` or `--string-mode` to disable regex. This helps when replacing filenames with characters that have a special meaning in regex such as `- . { } ( [ ] )`.
+By default, arguments to `-f` or `--find` are treated as regular expressions.
+Use `-s` or `--string-mode` to disable regex. This helps when replacing
+filenames with characters that have a special meaning in regex such as
+`- . { } ( [ ] )`.
 
 **Regex enabled**:
 
 ```bash
-$ f2 -f '\(2021\)' -r '[2022]'
+f2 -f '\(2021\)' -r '[2022]'
 +--------------------------------------+--------------------------------------+--------+
 |                INPUT                 |                OUTPUT                | STATUS |
 +--------------------------------------+--------------------------------------+--------+
@@ -84,7 +99,7 @@ $ f2 -f '\(2021\)' -r '[2022]'
 **Regex disabled**:
 
 ```bash
-$ f2 -f '(2021)' -r '[2022]' -s
+f2 -f '(2021)' -r '[2022]' -s
 +--------------------------------------+--------------------------------------+--------+
 |                INPUT                 |                OUTPUT                | STATUS |
 +--------------------------------------+--------------------------------------+--------+
@@ -96,10 +111,13 @@ $ f2 -f '(2021)' -r '[2022]' -s
 
 ## Limit the number of replacements
 
-All matches in a file name are replaced by default, but the `-l` or `--replace-limit` flag may be used to limit the number of matches to be replaced. For example, to replace the first match only, set `-l` to `1` as shown below:
+All matches in a file name are replaced by default, but the `-l` or
+`--replace-limit` flag may be used to limit the number of matches to be
+replaced. For example, to replace the first match only, set `-l` to `1` as shown
+below:
 
 ```bash
-$ f2 -f 'abc' -r '123' -l 1
+f2 -f 'abc' -r '123' -l 1
 +-----------------+-----------------+--------+
 |      INPUT      |     OUTPUT      | STATUS |
 +-----------------+-----------------+--------+
@@ -107,10 +125,11 @@ $ f2 -f 'abc' -r '123' -l 1
 +-----------------+-----------------+--------+
 ```
 
-You can also set `-l` to a negative number to start replacing the matches from the end of the file name. Here's how to replace the last 2 matches:
+You can also set `-l` to a negative number to start replacing the matches from
+the end of the file name. Here's how to replace the last 2 matches:
 
 ```bash
-$ f2 -f 'abc' -r '123' -l -2
+f2 -f 'abc' -r '123' -l -2
 +-----------------+-----------------+--------+
 |      INPUT      |     OUTPUT      | STATUS |
 +-----------------+-----------------+--------+
@@ -120,11 +139,13 @@ $ f2 -f 'abc' -r '123' -l -2
 
 ## Recursive find and replace (with or without depth limit)
 
-When recursively replacing files (through `-R` or `--recursive`), there is no depth limit to the amount of directories that will be traversed by default.
-Here's an example that replaces all instances of `js` to `ts` in the current directory and all sub directories.
+When recursively replacing files (through `-R` or `--recursive`), there is no
+depth limit to the amount of directories that will be traversed by default.
+Here's an example that replaces all instances of `js` to `ts` in the current
+directory and all sub directories.
 
 ```bash
-$ f2 -f 'js' -r 'ts' -R
+f2 -f 'js' -r 'ts' -R
 +---------------------+---------------------+--------+
 |        INPUT        |       OUTPUT        | STATUS |
 +---------------------+---------------------+--------+
@@ -140,7 +161,7 @@ $ f2 -f 'js' -r 'ts' -R
 The `--max-depth` or `-m` flag can be used to provide a maximum depth limit:
 
 ```bash
-$ f2 -f 'js' -r 'ts' -R -m 1
+f2 -f 'js' -r 'ts' -R -m 1
 +---------------------+---------------------+--------+
 |        INPUT        |       OUTPUT        | STATUS |
 +---------------------+---------------------+--------+
@@ -153,9 +174,10 @@ $ f2 -f 'js' -r 'ts' -R -m 1
 
 ## Include directories
 
-Directories are exempted from the renaming operation by default. Use the `-d` or `--include-dir` flag to include them.
+Directories are exempted from the renaming operation by default. Use the `-d` or
+`--include-dir` flag to include them.
 
-*Original tree*:
+_Original tree_:
 
 ```plaintext
 .
@@ -166,10 +188,10 @@ Directories are exempted from the renaming operation by default. Use the `-d` or
 ```
 
 ```bash
-$ f2 -f 'pic' -r 'image' -d -x
+f2 -f 'pic' -r 'image' -d -x
 ```
 
-*Renamed tree*:
+_Renamed tree_:
 
 ```plaintext
 .
@@ -181,7 +203,7 @@ $ f2 -f 'pic' -r 'image' -d -x
 
 You can also rename only directories by using the `-D` or `--only-dir` flag:
 
-*Original tree*:
+_Original tree_:
 
 ```plaintext
 .
@@ -192,10 +214,10 @@ You can also rename only directories by using the `-D` or `--only-dir` flag:
 ```
 
 ```bash
-$ f2 -f 'pic' -r 'image' -D -x
+f2 -f 'pic' -r 'image' -D -x
 ```
 
-*Renamed tree*:
+_Renamed tree_:
 
 ```plaintext
 .
@@ -207,18 +229,18 @@ $ f2 -f 'pic' -r 'image' -D -x
 
 ## Ignore file extensions
 
-The file extension is matched by default. If this behaviour is not desired, use the `--ignore-ext` or `-e` flag.
-
+The file extension is matched by default. If this behaviour is not desired, use
+the `--ignore-ext` or `-e` flag.
 
 ```bash
-$ ls
+ls
 a-jpeg-file.jpeg file.jpeg
 ```
 
 **Without the `-e` flag**
 
 ```bash
-$ f2 -f 'jpeg' -r 'jpg'
+f2 -f 'jpeg' -r 'jpg'
 +------------------+----------------+--------+
 |      INPUT       |     OUTPUT     | STATUS |
 +------------------+----------------+--------+
@@ -230,7 +252,7 @@ $ f2 -f 'jpeg' -r 'jpg'
 **With the `-e` flag**
 
 ```bash
-$ f2 -f 'jpeg' -r 'jpg' -e
+f2 -f 'jpeg' -r 'jpg' -e
 +------------------+-----------------+--------+
 |      INPUT       |     OUTPUT      | STATUS |
 +------------------+-----------------+--------+
@@ -240,10 +262,11 @@ $ f2 -f 'jpeg' -r 'jpg' -e
 
 ## Strip out unwanted text
 
-You can strip out text by leaving out the `-r` or `--replace` flag. Here's an example that removes all spaces from a file name
+You can strip out text by leaving out the `-r` or `--replace` flag. Here's an
+example that removes all spaces from a file name
 
 ```bash
-$ f2 -f ' '
+f2 -f ' '
 +------------------------------------------------------------------+--------------------------------------------------------------+--------+
 |                              INPUT                               |                            OUTPUT                            | STATUS |
 +------------------------------------------------------------------+--------------------------------------------------------------+--------+
@@ -257,14 +280,16 @@ $ f2 -f ' '
 
 ## Rename using an auto incrementing number
 
-You can specify an [auto incrementing integer](https://github.com/ayoisaiah/f2/wiki/Indexing) in the replacement string using the format below:
+You can specify an
+[auto incrementing integer](https://github.com/ayoisaiah/f2/wiki/Indexing) in
+the replacement string using the format below:
 
-  - `%d`: 1,2,3 e.t.c
-  - `%02d`: 01, 02, 03, e.t.c.
-  - `%03d`: 001, 002, 003, e.t.c.
+- `%d`: 1,2,3 e.t.c
+- `%02d`: 01, 02, 03, e.t.c.
+- `%03d`: 001, 002, 003, e.t.c.
 
 ```bash
-$ f2 -f '.*\.' -r '%03d.'
+f2 -f '.*\.' -r '%03d.'
 +-----------------------------------------+---------+--------+
 |                  INPUT                  | OUTPUT  | STATUS |
 +-----------------------------------------+---------+--------+
@@ -274,14 +299,17 @@ $ f2 -f '.*\.' -r '%03d.'
 +-----------------------------------------+---------+--------+
 ```
 
-More details on how to customise the indexing (such as the number to start from, numbers to skip, e.t.c) can be found [here](https://github.com/ayoisaiah/f2/wiki/Indexing).
+More details on how to customise the indexing (such as the number to start from,
+numbers to skip, e.t.c) can be found
+[here](https://github.com/ayoisaiah/f2/wiki/Indexing).
 
 ## Ignore cases
 
-F2 is case sensitive by default, but the `-i` or `--ignore-case` flag can be used to make it insensitive to letter cases:
+F2 is case sensitive by default, but the `-i` or `--ignore-case` flag can be
+used to make it insensitive to letter cases:
 
 ```bash
-$ f2 -f 'jpeg' -r 'jpg' -i
+f2 -f 'jpeg' -r 'jpg' -i
 +--------+--------+--------+
 | INPUT  | OUTPUT | STATUS |
 +--------+--------+--------+
@@ -293,10 +321,11 @@ $ f2 -f 'jpeg' -r 'jpg' -i
 
 ## Use regex capture variables
 
-[Regex](https://github.com/ayoisaiah/f2/wiki/Regular-expressions) capture variables are supported:
+[Regex](https://github.com/ayoisaiah/f2/wiki/Regular-expressions) capture
+variables are supported:
 
 ```bash
-$ f2 -f '.* S(\d+).E(\d+).*.(mp4)' -r 'S$1 E$2.$3'
+f2 -f '.* S(\d+).E(\d+).*.(mp4)' -r 'S$1 E$2.$3'
 +--------------------------------------+-------------+--------+
 |                INPUT                 |   OUTPUT    | STATUS |
 +--------------------------------------+-------------+--------+
@@ -307,7 +336,7 @@ $ f2 -f '.* S(\d+).E(\d+).*.(mp4)' -r 'S$1 E$2.$3'
 ```
 
 ```bash
-$ f2 -f '(\w+) \((\d+)\).(\w+)' -r '$2-$1.$3'
+f2 -f '(\w+) \((\d+)\).(\w+)' -r '$2-$1.$3'
 +--------------------+------------------+--------+
 |       INPUT        |      OUTPUT      | STATUS |
 +--------------------+------------------+--------+
@@ -319,22 +348,25 @@ $ f2 -f '(\w+) \((\d+)\).(\w+)' -r '$2-$1.$3'
 
 ## Directories are auto created if necessary
 
-If a path separator (`/` in all OSes and `\` in Windows only) is present in the replacement string, it will be treated as a path with the last portion being the file or directory name.
+If a path separator (`/` in all OSes and `\` in Windows only) is present in the
+replacement string, it will be treated as a path with the last portion being the
+file or directory name.
 
 Assuming the following directory:
 
 ```bash
-$ ls
+ls
 x-y-z.pdf
 ```
 
-Replacing `-` with `/` causes the `x` and `y` directories to be created leaving `z.pdf` as the file name.
+Replacing `-` with `/` causes the `x` and `y` directories to be created leaving
+`z.pdf` as the file name.
 
 ```bash
-$ f2 -f '-' -r '/' -x
+f2 -f '-' -r '/' -x
 ```
 
-*Result*
+_Result_
 
 ```bash
 .
@@ -346,27 +378,30 @@ $ f2 -f '-' -r '/' -x
 The backslash character is also supported (Windows only).
 
 ```bash
-$ ls
+ls
 x-y-z.pdf
 ```
 
 ```bash
-$ f2 -f '-' -r '\' -x
+f2 -f '-' -r '\' -x
 ```
 
 ## Filter out matches
 
-F2 provides the `--exclude` or `-E` flag for the excluding files that would have been matched with the find pattern. This allows you to drill down your search as specifically as possible. Assuming the following directory:
+F2 provides the `--exclude` or `-E` flag for the excluding files that would have
+been matched with the find pattern. This allows you to drill down your search as
+specifically as possible. Assuming the following directory:
 
 ```bash
-$ ls
+ls
 bike.jpeg  bike.json  index.yml  proraw.dng  proraw_exiftool.json  proraw.json  tractor-raw.cr2  tractor-raw.json
 ```
 
-How do you select the all image files while excluding the JSON and YML files? One way is through the `--exclude` flag as shown below:
+How do you select the all image files while excluding the JSON and YML files?
+One way is through the `--exclude` flag as shown below:
 
 ```bash
-$ f2 -r "{{x.make}}_{{x.model}}{{ext}}" -E 'json' -E 'yml'
+f2 -r "{{x.make}}_{{x.model}}{{ext}}" -E 'json' -E 'yml'
 +-----------------+---------------------------------+--------+
 |      INPUT      |             OUTPUT              | STATUS |
 +-----------------+---------------------------------+--------+
@@ -376,21 +411,27 @@ $ f2 -r "{{x.make}}_{{x.model}}{{ext}}" -E 'json' -E 'yml'
 +-----------------+---------------------------------+--------+
 ```
 
-Omitting the `--find` flag causes F2 to match every single file in the directory, but the `-E` flag above then filters out the files containing `json` and `yml` so that all that's left are the image files.
+Omitting the `--find` flag causes F2 to match every single file in the
+directory, but the `-E` flag above then filters out the files containing `json`
+and `yml` so that all that's left are the image files.
 
 ## Target specific files
 
-Another way to narrow down the find and replace operation to specific files is to list the paths to the desired files directly after all the command line options. Assuming the following directory:
+Another way to narrow down the find and replace operation to specific files is
+to list the paths to the desired files directly after all the command line
+options. Assuming the following directory:
 
 ```bash
-$ ls
+ls
 sample_flac.flac  sample_flac.json  sample_mp3.json  sample_mp3.mp3  sample_ogg.json  sample_ogg.ogg
 ```
 
-Suppose you want to rename `sample` to `example` but only on the `sample_flac.flac` and `sample_flac.json` files, you can specify the files that should be matched directly:
+Suppose you want to rename `sample` to `example` but only on the
+`sample_flac.flac` and `sample_flac.json` files, you can specify the files that
+should be matched directly:
 
 ```bash
-$ f2 -f "sample" -r "example" sample_flac.flac sample_flac.json
+f2 -f "sample" -r "example" sample_flac.flac sample_flac.json
 +------------------+-------------------+--------+
 |      INPUT       |      OUTPUT       | STATUS |
 +------------------+-------------------+--------+
@@ -399,17 +440,23 @@ $ f2 -f "sample" -r "example" sample_flac.flac sample_flac.json
 +------------------+-------------------+--------+
 ```
 
-When you only specify a list of files as above, the find pattern will only match those set of files even if other files in the current directory match the specified pattern.
+When you only specify a list of files as above, the find pattern will only match
+those set of files even if other files in the current directory match the
+specified pattern.
 
 ## Multiple find and replace operations
 
-With F2, you can chain as many find and replace operations as you want. This makes it easy to selectively replace different aspects of file names. The first find and replace combo selects the pool of files that will be worked on, while subsequent ones act on the results of the previous one. If that sounds confusing, this short example should clarify the concept.
+With F2, you can chain as many find and replace operations as you want. This
+makes it easy to selectively replace different aspects of file names. The first
+find and replace combo selects the pool of files that will be worked on, while
+subsequent ones act on the results of the previous one. If that sounds
+confusing, this short example should clarify the concept.
 
 ```bash
-$ ls
+ls
 abc_test.txt 123_test.txt
 
-$ f2 -f '_test' -r '' -f 'abc' -r '{{tr.up}}'
+f2 -f '_test' -r '' -f 'abc' -r '{{tr.up}}'
 +--------------+---------+--------+
 |    INPUT     | OUTPUT  | STATUS |
 +--------------+---------+--------+
@@ -418,10 +465,15 @@ $ f2 -f '_test' -r '' -f 'abc' -r '{{tr.up}}'
 +--------------+---------+--------+
 ```
 
-The first find and replace operation removes "_test" from matching file names, while the second finds "abc" in the resulting names and [transforms](https://github.com/ayoisaiah/f2/wiki/String-transformation) it to uppercase. You can chain as many operations as you like, and only the first `--find` flag is compulsory. If the `--find` flag for subsequent operations are omitted, it matches all the files and defaults to the entire file name.
+The first find and replace operation removes "\_test" from matching file names,
+while the second finds "abc" in the resulting names and
+[transforms](https://github.com/ayoisaiah/f2/wiki/String-transformation) it to
+uppercase. You can chain as many operations as you like, and only the first
+`--find` flag is compulsory. If the `--find` flag for subsequent operations are
+omitted, it matches all the files and defaults to the entire file name.
 
 ```bash
-$ f2 -f '_test' -r '' -r '{{tr.up}}'
+f2 -f '_test' -r '' -r '{{tr.up}}'
 +--------------+---------+--------+
 |    INPUT     | OUTPUT  | STATUS |
 +--------------+---------+--------+
@@ -439,8 +491,8 @@ You can combine F2 with other tools using pipes to pass arguments.
 
 **Find files modified before the last 30 days and rename them**
 
-```
-$ find -type f -mtime +30 | xargs f2 -r '{{mtime.YYYY}}-{{mtime.MM}}_{{mtime.DD}}_{{f}}{{ext}}'
+```shell
+find -type f -mtime +30 | xargs f2 -r '{{mtime.YYYY}}-{{mtime.MM}}_{{mtime.DD}}_{{f}}{{ext}}'
 +------------------------------------+-----------------------------------------------+--------+
 |               INPUT                |                    OUTPUT                     | STATUS |
 +------------------------------------+-----------------------------------------------+--------+
@@ -454,12 +506,13 @@ $ find -type f -mtime +30 | xargs f2 -r '{{mtime.YYYY}}-{{mtime.MM}}_{{mtime.DD}
 
 ### Usage with fd
 
-You can use [fd](https://github.com/sharkdp/fd) (`find` alternative) to generate input for F2.
+You can use [fd](https://github.com/sharkdp/fd) (`find` alternative) to generate
+input for F2.
 
 **Find files modified since 2020-04-01 and rename them**
 
-```
-$ fd --change-newer-than '2020-04-01 00:00:00' | f2 -r '{{mtime.YYYY}}-{{mtime.MM}}-{{mtime.DD}}_{{f}}' -e --sortr 'mtime'
+```shell
+fd --change-newer-than '2020-04-01 00:00:00' | f2 -r '{{mtime.YYYY}}-{{mtime.MM}}-{{mtime.DD}}_{{f}}' -e --sortr 'mtime'
 +------------------------------------+-----------------------------------------------+--------+
 |               INPUT                |                    OUTPUT                     | STATUS |
 +------------------------------------+-----------------------------------------------+--------+
@@ -482,7 +535,9 @@ $ fd --change-newer-than '2020-04-01 00:00:00' | f2 -r '{{mtime.YYYY}}-{{mtime.M
 
 ---
 
-F2 can do so much more than what has been covered above. See the following links to learn more:
+F2 can do so much more than what has been covered above. See the following links
+to learn more:
+
 - [Auto-indexing with incrementing integers](https://github.com/ayoisaiah/f2/wiki/Indexing).
 - [String transformation](https://github.com/ayoisaiah/f2/wiki/String-transformation).
 - [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables).

@@ -1,0 +1,12 @@
+{
+  "name": "f2.wiki",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "git@github.com:ayoisaiah/f2.wiki.git",
+  "author": "Ayooluwa Isaiah <ayisaiah@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "markdownlint-cli": "^0.32.2",
+    "prettier": "^2.7.1"
+  }
+}
