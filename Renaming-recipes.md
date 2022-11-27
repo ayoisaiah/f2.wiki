@@ -1,9 +1,7 @@
-# Find and Replace
+# Tutorial
 
 This document presents several ways in which F2 may be utilised to perform a
 bulk renaming operation.
-
-![F2 can utilise ID3 attributes to organise music files](https://ik.imagekit.io/turnupdev/f2-id3-example_Esb--IK6A.png?tr:q-100)
 
 **Important note for Windows users**: Always use double quotes when passing
 arguments to any flag in Command Prompt (CMD). PowerShell users may use single
@@ -11,133 +9,140 @@ or double quotes.
 
 ## General usage
 
-```shell
-f2 FLAGS [OPTIONS] [PATHS TO FILES OR DIRECTORIES] # normal mode
-f2 FIND [REPLACE] [PATHS TO FILES OR DIRECTORIES...] # simple mode
+```bash
+f2 FLAGS [OPTIONS] [PATHS TO FILES OR DIRECTORIES]
+f2 FIND [REPLACE] [PATHS TO FILES OR DIRECTORIES...]
 ```
 
-- When using F2 in normal mode, you must provide one of the `-f`, `-u`, `-r`, or
-  `--csv` flags. The other flags are optional (see `f2 -h`).
+### Things to note
 
-- Simple mode (from v1.8.0) is provided for quick find and replace operations.
+- When using F2, you must provide one of the `-f`, `-u`, `-r`, or `--csv` flags.
+  The other flags are optional (see `f2 -h`).
 
-- F2 defaults to searching the current directory by default. You can change this
-  by providing one or more paths to files and directories after all the options,
-  and this can be relative or absolute paths or a combination of the two.
+- F2 defaults to searching the current directory by default if no paths are
+  specified after the options.
 
-```shell
-f2 -f 'a' -r 'b' paths/to/dir paths/to/file.txt
-```
+- You may provide one or more paths to files and directories after all the
+  options. They can be relative or absolute paths or a combination of the two.
 
-- When in normal mode, F2 runs in dry run mode by default. To execute the
-  renaming operation, you must include the `-x` or `--exec` option.
+  ```bash
+  f2 -f 'a' -r 'b' paths/to/dir paths/to/file.txt
+  ```
 
-## Simple mode
+  If the argument is a directory, F2 will search inside the directory for
+  matches. If its a file, F2 will run the find string against the file to see if
+  it matches.
 
-Simple mode was introduced in v1.8.0 to make it easy to perform quick find and
-replace operations without specifying command-line flags.
+- The entire filename (including its extension) is included in the renaming
+  operation by default.
 
-For example, instead of using the command below to replace 'abc' with '123':
+- Hidden files are excluded by default.
 
-```shell
-f2 -f abc -r 123 -x
-```
-
-You can use:
-
-```shell
-f2 abc 123
-```
-
-Here's a table showing the differences between normal and simple mode:
-
-| Normal mode                                                                                                   | Simple mode                                            |
-| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Runs in dry run mode by default                                                                               | Runs in execute mode only, but prints the changes made |
-| Respects [F2_DEFAULT_OPTS](https://github.com/ayoisaiah/f2/wiki/Command-line-options#setting-default-options) | Does not support default options                       |
-| Hidden files and directories are not matched by default                                                       | Hidden files and directories are matched by default    |
-| Supports command-line options                                                                                 | Does not support command-line options                  |
-| Supports auto fixing conflicts                                                                                | Does not support auto fixing conflicts                 |
-
-Aside from the differences above, the string arguments for find and replace are
-exactly the same in either mode. You can also use `f2 -u` to undo an operation
-regardless of whether normal or simple mode was used.
+- F2 runs in dry run mode by default. To execute the renaming operation, you
+  must include the `-x` or `--exec` option.
 
 ## Basic find and replace
 
-Replace all instances of `Screenshot` in the current directory with `Image`:
+Replace one or more consecutive spaces with a single underscore:
 
 ```bash
-f2 -f 'Screenshot' -r 'Image'
-+--------------------+---------------+--------+
-|       INPUT        |    OUTPUT     | STATUS |
-+--------------------+---------------+--------+
-| Screenshot (1).png | Image (1).png | ok     |
-| Screenshot (2).png | Image (2).png | ok     |
-| Screenshot (3).png | Image (3).png | ok     |
-+--------------------+---------------+--------+
+f2 -f '[ ]{1,}' -r '_'
 ```
 
-By default, arguments to `-f` or `--find` are treated as regular expressions.
-Use `-s` or `--string-mode` to disable regex. This helps when replacing
-filenames with characters that have a special meaning in regex such as
-`- . { } ( [ ] )`.
+```text
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+| ORIGINAL                                          | RENAMED                                           | STATUS |
+| ************************************************************************************************************** |
+| Screenshot from 2022-04-12 14:37:35.png           | Screenshot_from_2022-04-12_14:37:35.png           | ok     |
+| Screenshot from 2022-04-12 15:58:55.png           | Screenshot_from_2022-04-12_15:58:55.png           | ok     |
+| Screenshot from 2022-06-03 11:29:16.png           | Screenshot_from_2022-06-03_11:29:16.png           | ok     |
+| Screenshot from 2022-09-26 21:19:15.png           | Screenshot_from_2022-09-26_21:19:15.png           | ok     |
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
 
-**Regex enabled**:
+Arguments to `-f` are treated as [regular expressions]() by default. When you
+need to rename files containing regex special characters (such as . + ? ^ { }
+and others), you may escape the characters by prefixing them with a backslash:
 
 ```bash
 f2 -f '\(2021\)' -r '[2022]'
-+--------------------------------------+--------------------------------------+--------+
-|                INPUT                 |                OUTPUT                | STATUS |
-+--------------------------------------+--------------------------------------+--------+
+```
+
+```text
+┌──────────────────────────────────────────────────────────────────────────────────────┐
+| ORIGINAL                             | RENAMED                              | STATUS |
+| ************************************************************************************ |
 | No Pressure (2021) S01.E01.2160p.mp4 | No Pressure [2022] S01.E01.2160p.mp4 | ok     |
 | No Pressure (2021) S01.E02.2160p.mp4 | No Pressure [2022] S01.E02.2160p.mp4 | ok     |
 | No Pressure (2021) S01.E03.2160p.mp4 | No Pressure [2022] S01.E03.2160p.mp4 | ok     |
-+--------------------------------------+--------------------------------------+--------+
+└──────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Regex disabled**:
+Another option is to apply the `-s` option to treat the search pattern as a
+non-regex string, hence no need to escape the characters anymore:
 
 ```bash
 f2 -f '(2021)' -r '[2022]' -s
-+--------------------------------------+--------------------------------------+--------+
-|                INPUT                 |                OUTPUT                | STATUS |
-+--------------------------------------+--------------------------------------+--------+
+```
+
+```text
+┌──────────────────────────────────────────────────────────────────────────────────────┐
+| ORIGINAL                             | RENAMED                              | STATUS |
+| ************************************************************************************ |
 | No Pressure (2021) S01.E01.2160p.mp4 | No Pressure [2022] S01.E01.2160p.mp4 | ok     |
 | No Pressure (2021) S01.E02.2160p.mp4 | No Pressure [2022] S01.E02.2160p.mp4 | ok     |
 | No Pressure (2021) S01.E03.2160p.mp4 | No Pressure [2022] S01.E03.2160p.mp4 | ok     |
-+--------------------------------------+--------------------------------------+--------+
+└──────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## Limit the number of replacements
 
-All matches in a file name are replaced by default, but the `-l` or
-`--replace-limit` flag may be used to limit the number of matches to be
-replaced. For example, to replace the first match only, set `-l` to `1` as shown
-below:
+F2 replaces all matches in a filename by default. In situations where this
+behavior is not desired, you may use the `-l` option as follows:
 
 ```bash
 f2 -f 'abc' -r '123' -l 1
-+-----------------+-----------------+--------+
-|      INPUT      |     OUTPUT      | STATUS |
-+-----------------+-----------------+--------+
-| abc_abc_abc.txt | 123_abc_abc.txt | ok     |
-+-----------------+-----------------+--------+
 ```
 
-You can also set `-l` to a negative number to start replacing the matches from
-the end of the file name. Here's how to replace the last 2 matches:
+```text
+┌────────────────────────────────────────────┐
+| ORIGINAL        | RENAMED         | STATUS |
+| ****************************************** |
+| abc.txt         | 123.txt         | ok     |
+| abc_abc.txt     | 123_abc.txt     | ok     |
+| abc_abc_abc.txt | 123_abc_abc.txt | ok     |
+└────────────────────────────────────────────┘
+```
+
+This means that only one match will be replaced in each filename. If you want to
+replace two matches, set `-l` to 2, and so on.
+
+Notice that the matches at the beginning of the file are replaced first. This
+can be reversed by setting `-l` to a negative integer. For example, here's how
+to replace the last two matches:
 
 ```bash
 f2 -f 'abc' -r '123' -l -2
-+-----------------+-----------------+--------+
-|      INPUT      |     OUTPUT      | STATUS |
-+-----------------+-----------------+--------+
-| abc_abc_abc.txt | abc_123_123.txt | ok     |
-+-----------------+-----------------+--------+
 ```
 
-## Recursive find and replace (with or without depth limit)
+```text
+┌────────────────────────────────────────────┐
+| ORIGINAL        | RENAMED         | STATUS |
+| ****************************************** |
+| abc.txt         | 123.txt         | ok     |
+| abc_abc.txt     | 123_123.txt     | ok     |
+| abc_abc_abc.txt | abc_123_123.txt | ok     |
+└────────────────────────────────────────────┘
+```
+
+If you set `-l` to zero, all matches in each filename will be replaced (the
+default).
+
+## Renaming files recursively (with or without depth limit)
+
+When you want to apply a renaming operation to subdirectories, you can use the
+`-R` option. This option does not impose a depth limit when searching for
+matches.
 
 When recursively replacing files (through `-R` or `--recursive`), there is no
 depth limit to the amount of directories that will be traversed by default.
@@ -543,3 +548,34 @@ to learn more:
 - [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables).
 - [Exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables).
 - [Renaming from a CSV file](https://github.com/ayoisaiah/f2/wiki/Renaming-from-a-CSV-file).
+
+## Simple mode
+
+Simple mode was introduced in v1.8.0 to make it easy to perform quick find and
+replace operations without specifying command-line flags.
+
+For example, instead of using the command below to replace 'abc' with '123':
+
+```shell
+f2 -f abc -r 123 -x
+```
+
+You can use:
+
+```shell
+f2 abc 123
+```
+
+Here's a table showing the differences between normal and simple mode:
+
+| Normal mode                                                                                                   | Simple mode                                            |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Runs in dry run mode by default                                                                               | Runs in execute mode only, but prints the changes made |
+| Respects [F2_DEFAULT_OPTS](https://github.com/ayoisaiah/f2/wiki/Command-line-options#setting-default-options) | Does not support default options                       |
+| Hidden files and directories are not matched by default                                                       | Hidden files and directories are matched by default    |
+| Supports command-line options                                                                                 | Does not support command-line options                  |
+| Supports auto fixing conflicts                                                                                | Does not support auto fixing conflicts                 |
+
+Aside from the differences above, the string arguments for find and replace are
+exactly the same in either mode. You can also use `f2 -u` to undo an operation
+regardless of whether normal or simple mode was used.

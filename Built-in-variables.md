@@ -4,6 +4,8 @@ F2 provides support for variables that can be utilised in the replacement
 string. Variables are used to retrieve information from each file so that they
 are subsequently inserted in the new filename.
 
+**Note:** [Capture variables]() are also supported but discussed separately.
+
 ## How variables work
 
 The explanation below assumes that the current working directory is
