@@ -432,8 +432,9 @@ special meaning when used in the replacement string. So if the tag value is
 
 F2 provides options for transforming file names in a variety of ways. For
 example, you can convert characters in a file name to uppercase or lowercase, or
-you can extract a date and. These transformations can be applied to the entire
-filename, a subset of the filename, or a [capture variable]().
+you can extract a date and transform it however you wish. These transformations
+can be applied to the entire filename, a subset of the filename, or a
+[capture variable]().
 
 ### Case transformation
 
@@ -566,10 +567,10 @@ f2 -f "Screenshot from (.*)\.png" -r '{<$1>.dt.YYYY}/{<$1>.dt.MMMM}/{f}{ext}'
 └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Notice how the date in the `Screenshot from 2022-04-12 15-58-55.png` file was
-unable to be parsed due to its use of hypens instead of `:` in the time
-component. In that case, you could first replace the last two hypens on that
-specific file before proceeding:
+Notice how the date in the `Screenshot from 2022-04-12 15-58-55.png` file wasn't
+able to be parsed due to its use of hypens instead of `:` for its time
+component. In such cases, you could replace the last two hypens on that specific
+file first before proceeding:
 
 ```bash
 f2 -f "-" -r ':' -l '-2' Screenshot\ from\ 2022-04-12\ 15-58-55.png
