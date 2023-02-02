@@ -15,7 +15,7 @@ Here are some forms of indexing that can be used:
 - `5%d`: `5` is the `start` number so this yields: 5, 6, 7, 8, e.t.c.
 - `$1%d`: `$1` represents a capture variable (must be a number). The number
   doesn't auto increment here except when an explicit `<step>` is used
-  ([see example]()).
+  ([see example](#indexing-using-a-capture-variable)).
 - `5%02d`: `02` here is the minimum width of the number. The number will be
   padded with zeros to reach this width so: 05, 06, 07, 08, e.t.c. Note that
   padding does not affect other number systems such as Roman numerals, octal,

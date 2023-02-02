@@ -60,9 +60,11 @@ f2 -f '[ ]{1,}' -r '_'
 └────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Arguments to `-f` are treated as [regular expressions]() by default. When you
-need to rename files containing regex special characters (such as . + ? ^ { }
-and others), you may escape the characters by prefixing them with a backslash:
+Arguments to `-f` are treated as
+[regular expressions](https://github.com/ayoisaiah/f2/wiki/Regular-expressions)
+by default. When you need to rename files containing regex special characters
+(such as . + ? ^ { } and others), you may escape the characters by prefixing
+them with a backslash:
 
 ```bash
 f2 -f '\(2021\)' -r '[2022]'
@@ -350,8 +352,9 @@ f2 -f '-unsplash'
 
 ## Renaming using an auto incrementing number
 
-You can specify an [auto incrementing integer]() in the replacement string using
-the format below:
+You can specify an
+[auto incrementing integer](https://github.com/ayoisaiah/f2/wiki/Indexing) in
+the replacement string using the format below:
 
 - `%d`: 1,2,3 e.t.c
 - `%02d`: 01, 02, 03, e.t.c.
@@ -377,7 +380,8 @@ f2 -f '.*\.' -r '%03d.'
 ```
 
 You can learn more about how to customise the indexing (such as the number to
-start from, numbers to skip, e.t.c) [here]().
+start from, numbers to skip, e.t.c)
+[here](https://github.com/ayoisaiah/f2/wiki/Indexing).
 
 ## Ignoring cases
 
@@ -400,9 +404,9 @@ f2 -f 'jpeg' -r 'jpg' -i
 
 ## Using regex capture variables
 
-[Regex]() capture variables are also supported in the replacement string. It can
-come in handy when you want to base the new filenames on elements in the
-existing names:
+[Regex](https://github.com/ayoisaiah/f2/wiki/Regular-expressions) capture
+variables are also supported in the replacement string. It can come in handy
+when you want to base the new filenames on elements in the existing names:
 
 ```bash
 f2 -f '.*-(.*)_(.*)' -r '$1. $2' -e
@@ -635,6 +639,6 @@ fd --change-newer-than '2020-04-01 00:00:00' | f2 -r '{{mtime.YYYY}}-{{mtime.MM}
 F2 can do so much more than what has been covered above. See the following links
 to learn more:
 
-- [Auto-indexing with incrementing integers]().
-- [Variables]().
-- [Renaming from a CSV file]().
+- [Auto-indexing with incrementing integers](https://github.com/ayoisaiah/f2/wiki/Indexing).
+- [Built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables).
+- [Renaming from a CSV file](https://github.com/ayoisaiah/f2/wiki/Renaming-from-a-CSV-file).

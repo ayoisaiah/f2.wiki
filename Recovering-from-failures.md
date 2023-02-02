@@ -1,8 +1,8 @@
-# Recovering from renaming failures
-
-F2's [conflict detection]() should prevent the most common failures for any
-renaming operation. However, despite these checks, the renaming a file or
-directory may still fail for any of the following reasons:
+F2's
+[conflict detection](https://github.com/ayoisaiah/f2/wiki/Resolving-renaming-conflicts)
+should prevent the most common failures for any renaming operation. However,
+despite these checks, the renaming a file or directory may still fail for any of
+the following reasons:
 
 - The source file is being used by another program.
 - The source file no longer exists due to it being moved or changed in another

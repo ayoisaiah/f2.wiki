@@ -12,8 +12,10 @@ and directories for every renaming operation:
 export F2_DEFAULT_OPTS='-x -H -d'
 ```
 
-All the [command-line options]() in F2 except `--find`, `--replace`, `--csv`,
-and `--undo` can be configured using `F2_DEFAULT_OPTS`.
+All the
+[command-line options](https://github.com/ayoisaiah/f2/wiki/Command-line-options)
+in F2 except `--find`, `--replace`, `--csv`, and `--undo` can be configured
+using `F2_DEFAULT_OPTS`.
 
 ## F2_NO_COLOR, NO_COLOR
 

@@ -1,5 +1,3 @@
-# Introduction
-
 ![F2 in action on Ubuntu Linux](https://ik.imagekit.io/turnupdev/f2-demo_tnCZlpBrkhX.gif?tr:q-100)
 
 F2 is a powerful tool for bulk renaming files and directories on Linux, macOS,

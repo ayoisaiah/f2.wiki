@@ -55,7 +55,7 @@ will not be found.
 f2 -u # dry-run
 ```
 
-```command
+```text
 ┌─────────────────────────────────────────────────────────────────────────────────────┐
 | ORIGINAL               | RENAMED                                           | STATUS |
 | *********************************************************************************** |
@@ -82,7 +82,8 @@ f2 -ux # revert the renaming operation
 - A backup file is not created when an operation is reverted, but you can easily
   repeat the original renaming command.
 - A backup file is auto created even if there are errors while the renaming
-  operation is being performed. See [recovering from failures]().
+  operation is being performed. See
+  [recovering from failures](https://github.com/ayoisaiah/f2/wiki/Recovering-from-failures).
 - If any of the renamed files are changed by another program between the time
   the renaming operation is performed and the time a reversion is attempted, it
   may cause the reversion to fail for that particular file. You will be notified

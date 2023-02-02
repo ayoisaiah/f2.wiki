@@ -1,7 +1,7 @@
 ## Organize a book collection
 
 F2 can help your organise your books by author or title thanks to
-[exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables).
+[exiftool variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables#3-exif-variables).
 In this example, books downloaded from
 [Project Gutenberg](https://www.gutenberg.org/) are given new identifiable
 names.
@@ -16,7 +16,7 @@ It's easy to rename all the files using their respective titles and authors in
 the new file names:
 
 ```bash
-$ f2 -r '{xt.Title} by {xt.Creator}{ext}' -x
+f2 -r '{xt.Title} by {xt.Creator}{ext}' -x
 ```
 
 The aftermath:
@@ -90,7 +90,7 @@ directory components in the output to be auto created once the changes are
 committed to the filesystem. Let's go ahead and do just that:
 
 ```bash
-$ f2 -f '(\d+).*' -r '{id3.artist}/{id3.album}/$1-{id3.title}{ext}' -x
+f2 -f '(\d+).*' -r '{id3.artist}/{id3.album}/$1-{id3.title}{ext}' -x
 ```
 
 Here's the result:
@@ -162,8 +162,14 @@ Append the -x flag to apply the above changes
 Executing the renaming operation produces the following directory structure:
 
 ```bash
-$ f2 -r 'Olumo-Rock/{x.dt.YYYY}/{x.dt.MMM}-{x.dt.DD}-{x.dt.YYYY}_{x.dt.H}-{x.dt.mm}-{x.dt.ss}_{x.make}-{x.model}{ext}' -x
-$ tree
+f2 -r 'Olumo-Rock/{x.dt.YYYY}/{x.dt.MMM}-{x.dt.DD}-{x.dt.YYYY}_{x.dt.H}-{x.dt.mm}-{x.dt.ss}_{x.make}-{x.model}{ext}' -x
+```
+
+```bash
+tree
+```
+
+```text
 .
 └── Olumo-Rock
     ├── 2018

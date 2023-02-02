@@ -10,14 +10,14 @@ source file, while the second column (optional) represents the new name. Use the
 `--csv` option when working with CSV files. Here's a sample CSV file
 (`input.csv`):
 
-```
+```csv
 proraw.dng,apple-iphone-12raw.dng
 bike.jpeg,dawes-bicycle.jpg
 ```
 
 You can use it with the `--csv` flag as follows:
 
-```
+```bash
 $ f2 --csv 'input.csv'
 +------------+------------------------+--------+
 |   INPUT    |         OUTPUT         | STATUS |
@@ -32,7 +32,7 @@ current working directory. If the source file paths are absolute, it wouldn't
 matter where you run the F2 from. Here's `input.csv` with absolute paths in the
 first column:
 
-```
+```csv
 /home/ayo/proraw.dng,apple-iphone-12raw.dng
 /home/ayo/pics/bike.jpeg,dawes-bicycle.jpg
 ```
@@ -42,7 +42,7 @@ mind that only the final part of the path (whether file or directory) is
 considered for renaming. If you want to rename directories as well, add the `-d`
 flag (or `-D` for only directories).
 
-```
+```bash
 $pwd
 /home/ayo/Downloads
 $ f2 --csv 'file.csv'
@@ -64,12 +64,12 @@ relative paths in the second column, but there are some rules:
 - If a directory in the second column does not exist, it will be automatically
   created for you (as usual).
 
-```
+```bash
 /home/ayo/proraw.dng,pics/apple-iphone-12raw.dng
 /home/ayo/pics/bike.jpeg,../dawes-bicycle.jpg
 ```
 
-```
+```bash
 +--------------------------+---------------------------------------+--------+
 |          INPUT           |                OUTPUT                 | STATUS |
 +--------------------------+---------------------------------------+--------+
@@ -80,17 +80,15 @@ relative paths in the second column, but there are some rules:
 
 You can also use
 [built-in variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables),
-[exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables),
-[string transformation variables](https://github.com/ayoisaiah/f2/wiki/String-transformation)
 or [indexing schemes](https://github.com/ayoisaiah/f2/wiki/Indexing) in the
 second column:
 
-```
+```bash
 proraw.dng,%03d_{{xt.ImageWidth}}x{{xt.ImageHeight}}_{{xt.Model}}.dng
 bike.jpeg,{{exif.model}}_{{exif.make}}{{ext}}
 ```
 
-```
+```bash
 $ f2 --csv 'input.csv'
 +------------+-------------------------------------+--------+
 |   INPUT    |               OUTPUT                | STATUS |
@@ -107,7 +105,7 @@ contents of any of the other columns in the file in the renaming operation, you
 can use the `-f` and `-r` flags to rename the files as normal. Here's a single
 column CSV file:
 
-```
+```text
 proraw.dng
 bike.jpeg
 ```
@@ -115,7 +113,7 @@ bike.jpeg
 You can rename using a `-f` and `-r` combo. If you want to match the entire file
 name, leave out `-f`:
 
-```
+```bash
 $ f2 --csv 'input.csv' -r '%03d{{ext}}'
 +------------+----------+--------+
 |   INPUT    |  OUTPUT  | STATUS |
@@ -127,7 +125,7 @@ $ f2 --csv 'input.csv' -r '%03d{{ext}}'
 
 You can match a specific set of files by including a find pattern:
 
-```
+```bash
 $ f2 --csv 'input.csv' -f 'bike.jpeg' -r '%03d{{ext}}'
 +-----------+----------+--------+
 |   INPUT   |  OUTPUT  | STATUS |
@@ -142,7 +140,7 @@ If a source file cannot be found, the row will be skipped. If your CSV file
 contains a header, it will also be skipped in this manner. The first row in the
 `input.csv` file below will be skipped:
 
-```
+```bash
 /path/to/non-existent/file.png,404.png
 /home/ayo/proraw.dng,pics/apple-iphone-12raw.dng
 /home/ayo/pics/bike.jpeg,../dawes-bicycle.jpg
@@ -151,7 +149,7 @@ contains a header, it will also be skipped in this manner. The first row in the
 If `--verbose` is used, each skipped row will be printed to the console. This is
 helpful in case you want to see which files were skipped.
 
-```
+```bash
 $ f2 --csv 'input.csv' --verbose
 Source file '/path/to/non-existent/file.png' was not found, so row '1' was skipped
 +--------------------------+---------------------------------------+--------+
@@ -172,21 +170,21 @@ column if it exists, or an empty string if it does not exist.
 
 Here's a sample CSV file containing information about a set of podcast files
 
-```
+```csv
 Filename,Podcast name,Description,Date,Duration
-episode-001.mp3,History on Steriods,The story of WW2,27-Aug-2006,2hrs47mins
+episode-001.mp3,History on Steroids,The story of WW2,27-Aug-2006,2hrs47mins
 S04E23.m4a,Premier League Show,Where will Sancho fit in at United,31-July-2021,30mins
 ```
 
 You can rename the source files using the information contained in the other
 columns as follows:
 
-```
+```bash
 $ f2 --csv 'input.csv' -r '{{csv.2}} - {{csv.3}} ({{csv.5}})'
 +-----------------+-------------------------------------------------------------------+--------+
 |      INPUT      |                              OUTPUT                               | STATUS |
 +-----------------+-------------------------------------------------------------------+--------+
-| episode-001.mp3 | History on Steriods - The story of WW2 (2hrs47mins)               | ok     |
+| episode-001.mp3 | History on Steroids - The story of WW2 (2hrs47mins)               | ok     |
 | S04E23.m4a      | Premier League Show - Where will Sancho fit in at United (30mins) | ok     |
 +-----------------+-------------------------------------------------------------------+--------+
 ```
@@ -194,20 +192,20 @@ $ f2 --csv 'input.csv' -r '{{csv.2}} - {{csv.3}} ({{csv.5}})'
 You can also use the CSV variables in the second column. It may be preferable if
 you want to use a different pattern for each file:
 
-```
+```bash
 Filename,Replacement,Podcast name,Description,Date,Duration
-episode-001.mp3,{{csv.3}} - {{csv.4}} ({{csv.6}}),History on Steriods,The story of WW2,27-Aug-2006,2hrs47mins
+episode-001.mp3,{{csv.3}} - {{csv.4}} ({{csv.6}}),History on Steroids,The story of WW2,27-Aug-2006,2hrs47mins
 S04E23.m4a,{{csv.4}} ({{csv.5}}),Premier League Show,Where will Sancho fit in at United,31-July-2021,30mins
 ```
 
 Which gives:
 
-```
+```bash
 $ f2 --csv 'input.csv'
 +-----------------+-----------------------------------------------------+--------+
 |      INPUT      |                       OUTPUT                        | STATUS |
 +-----------------+-----------------------------------------------------+--------+
-| episode-001.mp3 | History on Steriods - The story of WW2 (2hrs47mins) | ok     |
+| episode-001.mp3 | History on Steroids - The story of WW2 (2hrs47mins) | ok     |
 | S04E23.m4a      | Where will Sancho fit in at United (31-July-2021)   | ok     |
 +-----------------+-----------------------------------------------------+--------+
 ```

@@ -1,18 +1,18 @@
-# Command-line options
-
 The main way to customize F2's behavior is to use flags and options on the
 command-line.
 
 ## FLAGS
 
-**--csv=FILE**: Rename using a [CSV file]()
+**--csv=FILE**: Rename using a
+[CSV file](https://github.com/ayoisaiah/f2/wiki/Renaming-from-a-CSV-file)
 
 **-f, --find=PATTERN**: Search pattern which is treated as a regular expression
 by default unless **--string-mode** is also used. Defaults to the entire file
 name if omitted.
 
 **-r, --replace=STRING**: Replacement string. Defaults to an empty string if
-omitted. Supports several kinds of [variables]().
+omitted. Supports several kinds of
+[variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables).
 
 **-u, --undo**: Undo the last renaming operation performed in the current
 working directory if possible.
@@ -26,8 +26,9 @@ pattern. Multiple exclude patterns can be specified by repeating this option.
 
 **-x, --exec**: Commit the renaming operation to the filesystem.
 
-**-F, --fix-conflicts**: [Automatically fix renaming conflicts]() based on
-predefined rules.
+**-F, --fix-conflicts**:
+[Automatically fix renaming conflicts](https://github.com/ayoisaiah/f2/wiki/Resolving-renaming-conflicts)
+based on predefined rules.
 
 **-H, --hidden**: Include hidden files in the renaming operation (they are
 skipped by default).

@@ -2,7 +2,9 @@ F2 provides support for variables that can be utilised in the replacement
 string. Variables are used to retrieve information from each file so that they
 are subsequently inserted in the new filename.
 
-**Note:** [Capture variables]() are also supported but discussed separately.
+**Note:**
+[Capture variables](https://github.com/ayoisaiah/f2/wiki/F2-tutorial#using-regex-capture-variables)
+are also supported but discussed separately.
 
 ## How variables work
 
@@ -73,7 +75,7 @@ house-chores/
    └─────────────────────────────────────────────────┘
    ```
 
-   Such [transformations](#string-transformation) (uppercase, lowercase,
+   Such [transformations](#8-string-transformation) (uppercase, lowercase,
    titlecase etc) are global to all variables provided by F2. However, some
    variables also sport their unique customisation options. For example, the
    `{p}` variable can be used for more than just the immediate parent directory.
@@ -438,7 +440,7 @@ F2 provides options for transforming file names in a variety of ways. For
 example, you can convert characters in a file name to uppercase or lowercase, or
 you can extract a date and transform it however you wish. These transformations
 can be applied to the entire filename, a subset of the filename, or a
-[capture variable]().
+[capture variable](https://github.com/ayoisaiah/f2/wiki/F2-tutorial#using-regex-capture-variables).
 
 ### Case transformation
 
