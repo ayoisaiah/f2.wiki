@@ -638,7 +638,5 @@ F2 can do so much more than what has been covered above. See the following links
 to learn more:
 
 - [Auto-indexing with incrementing integers]().
-- [String transformation]().
-- [Built-in variables]().
-- [Exiftool variables]().
+- [Variables]().
 - [Renaming from a CSV file]().

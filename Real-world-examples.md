@@ -1,15 +1,22 @@
-## Identify downloaded books easily
+## Organize a book collection
 
-F2 can help your organise your books by author or title thanks to [exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables). In this example, books downloaded from [Project Gutenberg](https://www.gutenberg.org/) are given new identifiable names.
+F2 can help your organise your books by author or title thanks to
+[exiftool variables](https://github.com/ayoisaiah/f2/wiki/Exiftool-variables).
+In this example, books downloaded from
+[Project Gutenberg](https://www.gutenberg.org/) are given new identifiable
+names.
 
-Below is an image of the current working directory. The books are currently named according to their IDs on Project Gutenberg but this is not ideal because it makes it difficult to select a specific book.
+Below is an image of the current working directory. The books are currently
+named according to their IDs on Project Gutenberg but this is not ideal because
+it makes it difficult to select a specific book.
 
 ![Current working directory](https://ik.imagekit.io/turnupdev/f2-demo-books-1_yzaihAe8Xcc.png?tr:q-100)
 
-It's easy to rename all the files using their respective titles and authors in the new file names:
+It's easy to rename all the files using their respective titles and authors in
+the new file names:
 
 ```bash
-$ f2 -r '{{xt.Title}} by {{xt.Creator}}{{ext}}' -x
+$ f2 -r '{xt.Title} by {xt.Creator}{ext}' -x
 ```
 
 The aftermath:
@@ -18,16 +25,23 @@ The aftermath:
 
 ## Batch-rename music files using ID3 tags
 
-You may want to rename music files in one folder with meaningful and identifiable title or you may want to organise them by album or artist. With F2, this task is so easy because it allows you to utilise [ID3 variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables#id3-variables) in the new file name. In this example, we'll organise the audio files in a folder into the following directory structure: `artist/album/track`.
+You may want to rename music files in one folder with meaningful and
+identifiable title or you may want to organise them by album or artist. With F2,
+this task is so easy because it allows you to utilise
+[ID3 variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables#id3-variables)
+in the new file name. In this example, we'll organise the audio files in a
+folder into the following directory structure: `artist/album/track`.
 
 First, let's see the current state of the working directory:
 
 ![Current working state of directory](https://ik.imagekit.io/turnupdev/f2-demo-music-1_1__00Zw08bcu.png?tr:q-100)
 
-As you can see, we have both mp3 and m4a files from different artists in the same folder. ID3 tags are supported for both formats (and more), so we'll go ahead and use it to structure the files in the desired order:
+As you can see, we have both mp3 and m4a files from different artists in the
+same folder. ID3 tags are supported for both formats (and more), so we'll go
+ahead and use it to structure the files in the desired order:
 
 ```bash
-$ f2 -f '(\d+).*' -r '{{id3.artist}}/{{id3.album}}/$1-{{id3.title}}{{ext}}'
+$ f2 -f '(\d+).*' -r '{id3.artist}/{id3.album}/$1-{id3.title}{ext}'
 +--------------------------------------+-------------------------------------------------------------------+--------+
 |                INPUT                 |                              OUTPUT                               | STATUS |
 +--------------------------------------+-------------------------------------------------------------------+--------+
@@ -70,10 +84,13 @@ $ f2 -f '(\d+).*' -r '{{id3.artist}}/{{id3.album}}/$1-{{id3.title}}{{ext}}'
 Append the -x flag to apply the above changes
 ```
 
-Notice how the ID3 tags are used in the replacement string to organise the files in the desired order. The presence of the path separator (`/`) will cause the directory components in the output to be auto created once the changes are committed to the filesystem. Let's go ahead and do just that:
+Notice how the ID3 tags are used in the replacement string to organise the files
+in the desired order. The presence of the path separator (`/`) will cause the
+directory components in the output to be auto created once the changes are
+committed to the filesystem. Let's go ahead and do just that:
 
 ```bash
-$ f2 -f '(\d+).*' -r '{{id3.artist}}/{{id3.album}}/$1-{{id3.title}}{{ext}}' -x
+$ f2 -f '(\d+).*' -r '{id3.artist}/{id3.album}/$1-{id3.title}{ext}' -x
 ```
 
 Here's the result:
@@ -82,14 +99,19 @@ Here's the result:
 
 ## Organising images files by year and camera
 
-Assuming the image files in a directory are taken in the same location but at different times and using different cameras, we can organise them by the location name, year, and use a consistent naming scheme for the files.
+Assuming the image files in a directory are taken in the same location but at
+different times and using different cameras, we can organise them by the
+location name, year, and use a consistent naming scheme for the files.
 
 ![Current working state of directory](https://ik.imagekit.io/turnupdev/f2-demo-images-1_1__UtDeTQmo6_.png?tr:q-100)
 
-Let's rename the files using [Exif variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables#exif-variables) so that they conform to this structure: `<location>/<year>/<month-day-year>_<time>_<camera maker>-<camera model>.<extension>`
+Let's rename the files using
+[Exif variables](https://github.com/ayoisaiah/f2/wiki/Built-in-variables#exif-variables)
+so that they conform to this structure:
+`<location>/<year>/<month-day-year>_<time>_<camera maker>-<camera model>.<extension>`
 
 ```bash
-$ f2 -r 'Olumo-Rock/{{x.dt.YYYY}}/{{x.dt.MMM}}-{{x.dt.DD}}-{{x.dt.YYYY}}_{{x.dt.H}}-{{x.dt.mm}}-{{x.dt.ss}}_{{x.make}}-{{x.model}}{{ext}}'
+$ f2 -r 'Olumo-Rock/{x.cdt.YYYY}/{x.cdt.MMM}-{x.cdt.DD}-{x.cdt.YYYY}_{x.cdt.H}-{x.cdt.mm}-{x.cdt.ss}_{x.make}-{x.model}{ext}'
 +---------------------------+-------------------------------------------------------------------+--------+
 |           INPUT           |                              OUTPUT                               | STATUS |
 +---------------------------+-------------------------------------------------------------------+--------+
@@ -140,8 +162,8 @@ Append the -x flag to apply the above changes
 Executing the renaming operation produces the following directory structure:
 
 ```bash
-$ f2 -r 'Olumo-Rock/{{x.dt.YYYY}}/{{x.dt.MMM}}-{{x.dt.DD}}-{{x.dt.YYYY}}_{{x.dt.H}}-{{x.dt.mm}}-{{x.dt.ss}}_{{x.make}}-{{x.model}}{{ext}}' -x
-$ wsl tree
+$ f2 -r 'Olumo-Rock/{x.dt.YYYY}/{x.dt.MMM}-{x.dt.DD}-{x.dt.YYYY}_{x.dt.H}-{x.dt.mm}-{x.dt.ss}_{x.make}-{x.model}{ext}' -x
+$ tree
 .
 └── Olumo-Rock
     ├── 2018

@@ -25,7 +25,8 @@ go install github.com/ayoisaiah/f2/cmd/f2@latest
 If you've set up a Node.js development environment on your machine, you can
 install F2 through its
 [npm package](https://www.npmjs.com/package/@ayoisaiah/f2). It will
-automatically select the correct binary for your system architecture.
+automatically select the correct binary for your operatng system and
+architecture.
 
 With `npm`:
 
@@ -139,11 +140,3 @@ chmod +x f2
 # move binary to path
 sudo mv f2 /usr/local/bin
 ```
-
-## Binary downloads
-
-Pre-compiled binaries for Linux, Windows, and macOS are available on the
-[GitHub releases page](https://github.com/ayoisaiah/f2/releases). Download the
-file archive for your operating system and architecture, extract the binary, and
-copy it to your `$PATH`. All the commands below assume a 64-bit architecture,
-but 32-bit binaries are also provided for Linux and Windows.

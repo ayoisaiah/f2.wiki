@@ -1,10 +1,13 @@
+# Regular expressions
+
 F2 uses regular expressions (regex) to find matches that should be replaced.
 There's a string-literal mode that can be used for basic find and replace tasks,
 but regex mode is the default. F2 uses Go’s regex engine which is the
 [RE2 syntax standards](https://github.com/google/re2/wiki/Syntax) also used by
 other languages like Python, C, and Perl. With regular expressions, you can may
 match once, several times, or not at all for a given string. By default, it
-matches all occurrences but this can be configured.
+matches all occurrences but this can be configured through the `-l` or `--limit`
+option.
 
 Here's a few basic examples:
 

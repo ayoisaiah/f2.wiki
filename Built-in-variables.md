@@ -8,8 +8,14 @@ are subsequently inserted in the new filename.
 
 ## How variables work
 
-The explanation below assumes that the current working directory is
-`house-chores` with the following contents:
+Anything within two curly braces (`{<var>}`) is interpreted as a variable. Older
+versions of F2 required two curly braces on each side (`{{<var>}}`) but this was
+been simplified to just one from v1.9.0 though the older syntax is still
+supported.
+
+This section will give a general overview of how variables work in F2. The
+explanation below assumes that the current working directory is `house-chores`
+with the following contents:
 
 ```bash
 house-chores/
@@ -105,8 +111,8 @@ house-chores/
    └─────────────────────────────────────────────────────────┘
    ```
 
-Now that you know how variables work in F2, let's explore the variables on
-offer.
+Now that you know how variables work in F2, let's explore the different
+variables on offer.
 
 ## 1. Filename and path variables
 
@@ -124,9 +130,9 @@ regardless of the presence of a period in the name.
 
 ## 2. Date variables
 
-The time attributes of a file can be used in its replacement string. F2 provides
-variables that enable you to access the file creation time, modification time,
-access time and more.
+The datetime attributes of a file can be used in its replacement string. F2
+provides variables that enable you to access the file creation time,
+modification time, access time and more.
 
 - `ctime`: The time at which file metadata was changed.
 - `btime`: File birth time (Windows and macOS only).
@@ -166,7 +172,7 @@ You can use date variables to organise files based on when they were last
 modified for example:
 
 ```bash
-f2 -f '.*webp$' -r '{mtime.MMM}-{mtime.DD}-{mtime.YYYY}_image%003d{ext}'
+f2 -f '.*webp$' -r '{mtime.MMM}-{mtime.DD}-{mtime.YYYY}_image{%003d}{ext}'
 ```
 
 ```text
@@ -213,13 +219,13 @@ Currently supported Exif variables:
 - `fl35`: The 35mm equivalent focal length.
 - `lat`: The latitude.
 - `lon`: The longitude.
-- `cdt`: The image creation date (`DateTimeOriginal`). This must be combined
-  with a date token (e.g `{x.cdt.YYYY}`).
+- `cdt`: The image creation date (a.k.a. `DateTimeOriginal`). This must be
+  combined with a date token (e.g `{x.cdt.YYYY}`).
 
 ### Example
 
 ```bash
-f2 -r '{{x.model}}-{{x.fl}}mm-ISO{{x.iso}}-{{x.make}}-{{f}}{{ext}}'
+f2 -r '{x.model}-{x.fl}mm-ISO{x.iso}-{x.make}-{f}{ext}'
 ```
 
 ```text
@@ -301,7 +307,7 @@ For example:
   `abcdefgh`.
 
 ```bash
-f2 -f 'go' -r '{{15r_ld}}' -e
+f2 -f 'go' -r '{15r_ld}' -e
 +--------+---------------------+--------+
 | INPUT  |       OUTPUT        | STATUS |
 +--------+---------------------+--------+
@@ -396,7 +402,7 @@ Here's an example that utilises some of these tags in a renaming operation for a
 set of EPUB files:
 
 ```bash
-f2 -r '{{xt.Title}} - {{xt.Creator}}{{ext}}'
+f2 -r '{xt.Title} - {xt.Creator}{ext}'
 ```
 
 ```text
@@ -568,9 +574,9 @@ f2 -f "Screenshot from (.*)\.png" -r '{<$1>.dt.YYYY}/{<$1>.dt.MMMM}/{f}{ext}'
 ```
 
 Notice how the date in the `Screenshot from 2022-04-12 15-58-55.png` file wasn't
-able to be parsed due to its use of hypens instead of `:` for its time
-component. In such cases, you could replace the last two hypens on that specific
-file first before proceeding:
+able to be parsed due to the use of hypens instead of `:` in its time component.
+In such cases, you could replace the last two hypens on that specific file first
+before proceeding:
 
 ```bash
 f2 -f "-" -r ':' -l '-2' Screenshot\ from\ 2022-04-12\ 15-58-55.png

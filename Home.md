@@ -1,6 +1,6 @@
 # Introduction
 
-![animation_image]()
+![F2 in action on Ubuntu Linux](https://ik.imagekit.io/turnupdev/f2-demo_tnCZlpBrkhX.gif?tr:q-100)
 
 F2 is a powerful tool for bulk renaming files and directories on Linux, macOS,
 and Windows. It aims to ease the process of renaming by providing powerful
@@ -33,4 +33,8 @@ Compared to similar tools, F2 offers the following advantages:
 
 ## A Tour of F2
 
-[screenshots]
+![Screenshot of F2 in action on Linux](https://ik.imagekit.io/turnupdev/f2_EsdXrHHKt.png?tr:q-100)
+
+![F2 can utilise exif attributes from a variety of image formats](https://ik.imagekit.io/turnupdev/f2-exif-example_Xn_Ko8ait.png?tr:q-100)
+
+![F2 can utilise ID3 attributes to organise music files](https://ik.imagekit.io/turnupdev/f2-id3-example_Esb--IK6A.png?tr:q-100)
