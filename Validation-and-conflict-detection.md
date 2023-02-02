@@ -1,5 +1,3 @@
-# Resolving renaming conflicts
-
 F2 tries to prevent common renaming problems by analysing the target
 destinations for conflicts and other potential problems.
 

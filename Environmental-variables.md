@@ -1,5 +1,3 @@
-# Environmental variables
-
 Another way to customize F2 is through environmental variables. They can be used
 to configure rarely changed settings once and for all.
 

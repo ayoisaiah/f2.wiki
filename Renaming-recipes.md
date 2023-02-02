@@ -1,5 +1,3 @@
-# Tutorial
-
 This document presents several ways in which F2 may be utilised to perform a
 bulk renaming operation.
 

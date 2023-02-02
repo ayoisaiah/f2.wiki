@@ -1,5 +1,3 @@
-# Regular expressions
-
 F2 uses regular expressions (regex) to find matches that should be replaced.
 There's a string-literal mode that can be used for basic find and replace tasks,
 but regex mode is the default. F2 uses Go’s regex engine which is the

@@ -1,5 +1,3 @@
-# Undoing file renaming mistakes
-
 F2 makes it really easy to revert a renaming operation if mistakes were made. A
 backup file is automatically created for each renaming operation that is
 performed and stored in the `~/.local/share/f2/backups` directory on Linux,
