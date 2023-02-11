@@ -50,10 +50,10 @@ architecture, extract the binary, and copy it to your `$PATH`.
 
 ```shell
 # download archive
-curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_linux_amd64.tar.gz
+curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.9.0/f2_1.9.0_linux_amd64.tar.gz
 
 # extract archive
-tar -xvzf f2_1.8.0_linux_amd64.tar.gz
+tar -xvzf f2_1.9.0_linux_amd64.tar.gz
 
 # make binary executable
 chmod +x f2
@@ -78,8 +78,8 @@ Download the appropriate deb file for your system architecture from the
 the commands below:
 
 ```shell
-curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_linux_amd64.deb # 64-bit
-sudo dpkg -i f2_1.8.0_linux_amd64.deb
+curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.9.0/f2_1.9.0_linux_amd64.deb # 64-bit
+sudo dpkg -i f2_1.9.0_linux_amd64.deb
 ```
 
 ### Fedora / CentOS
@@ -89,8 +89,8 @@ Download the appropriate rpm file for your system architecture from the
 the command below:
 
 ```shell
-curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_linux_amd64.rpm # 64-bit
-sudo rpm -i f2_1.8.0_linux_amd64.rpm
+curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.9.0/f2_1.9.0_linux_amd64.rpm # 64-bit
+sudo rpm -i f2_1.9.0_linux_amd64.rpm
 ```
 
 ## Windows
@@ -103,10 +103,10 @@ architecture, extract the binary, and copy it to your `$PATH`.
 
 ```shell
 # download archive
-curl.exe -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_windows_amd64.tar.gz
+curl.exe -LO https://github.com/ayoisaiah/f2/releases/download/v1.9.0/f2_1.9.0_windows_amd64.tar.gz
 
 # extract archive
-tar -xvzf f2_1.8.0_windows_amd64.tar.gz
+tar -xvzf f2_1.9.0_windows_amd64.tar.gz
 
 # move binary a directory in your path
 move f2.exe C:\Users\<user>\.bin
@@ -129,14 +129,34 @@ architecture, extract the binary, and copy it to your `$PATH`.
 
 ```shell
 # download archive
-curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.8.0/f2_1.8.0_darwin_amd64.tar.gz
+curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.9.0/f2_1.9.0_darwin_amd64.tar.gz
 
 # extract archive
-tar -xvzf f2_1.8.0_darwin_amd64.tar.gz
+tar -xvzf f2_1.9.0_darwin_amd64.tar.gz
 
 # make binary executable
 chmod +x f2
 
 # move binary to path
 sudo mv f2 /usr/local/bin
+```
+
+## Android (Termux)
+
+Download the appropriate
+[file archive](https://github.com/ayoisaiah/f2/releases) for your system
+architecture, extract the binary, and copy it to your `$PATH`.
+
+```shell
+# download archive
+curl -LO https://github.com/ayoisaiah/f2/releases/download/v1.9.0/f2_1.9.0_android_arm64.tar.gz
+
+# extract archive
+tar -xvzf f2_1.9.0_android_arm64.tar.gz
+
+# make binary executable
+chmod +x f2
+
+# move binary to path
+mv f2 /data/data/com.termux/files/usr/bin
 ```
