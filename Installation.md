@@ -25,7 +25,7 @@ go install github.com/ayoisaiah/f2/cmd/f2@latest
 If you've set up a Node.js development environment on your machine, you can
 install F2 through its
 [npm package](https://www.npmjs.com/package/@ayoisaiah/f2). It will
-automatically select the correct binary for your operatng system and
+automatically select the correct binary for your operating system and
 architecture.
 
 With `npm`:
