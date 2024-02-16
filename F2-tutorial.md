@@ -363,7 +363,7 @@ the replacement string using the format below:
 ...and so on.
 
 ```bash
-f2 -f '.*\.' -r '%03d.'
+f2 -f '.*\.' -r '{%03d}.'
 ```
 
 ```text
