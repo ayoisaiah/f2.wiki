@@ -18,14 +18,30 @@ Here's a few basic examples:
 | `[^a-zA-Z0-9]` | Match any character in the filename that is not a letter or a number |
 | `\((.*?)\)`    | Match a pair of parenthesis and everything inside                    |
 
+## Capture variables
 F2 also supports capture variables. This allows you to extract a portion of the
 file name for use in the replacement string:
 
 | Regex                      | Replacement  | Explanation                                                                                   |
 | -------------------------- | ------------ | --------------------------------------------------------------------------------------------- |
 | `(.*).png`                 | `img_$1.png` | `$1` will be replaced with whatever was matched by `.*`. E.g: `fun.png` becomes `img_fun.png` |
-| `(.*).png`                 | `$1_img.png` | `$1` will be replaced with whatever was matched by `.*`. E.g: `fun.png` becomes `fun_img.png` |
+| `(.*).png`                 | `${1}_img.png` | `${1}` will be replaced with whatever was matched by `.*`. E.g: `fun.png` becomes `fun_img.png` |
 | `(\d\d\d\d)-(\d\d)-(\d\d)` | `$3-$2-$1`   | Swap the numbers in the file name. E.g: `2020-08-07` becomes `07-08-2020`                     |
+
+**Notes on appending letters, digits, or underscores to a capture variable**
+
+Go uses `$name` or `${name}` to represent capture variables where name is a
+non-empty sequence of letters, digits, and underscores.
+
+When you use something like `$1`, it refers to the submatch at index 1. When you
+use `$1_`, it tries to find a variable named `1_` that was captured like this
+`(?P<1_>...)`. If this variable does not exist, you will see an empty string.
+
+To retain the use of indexes (`$1`) while appending letters, other digits, or
+underscores to the captured variable, you need to use the full syntax: `${1}_`.
+
+Please see the [Expand docs](https://pkg.go.dev/regexp#Regexp.Expand) to learn
+more!
 
 ## Resources for learning regular expressions
 
