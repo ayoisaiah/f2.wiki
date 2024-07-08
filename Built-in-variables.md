@@ -288,39 +288,7 @@ f2 -f '(\d+).*' -r '{id3.artist}/{id3.album}/${1}_{id3.title}{ext}'
 └───────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## 5. Random string variable
-
-The `{r}` variable is provided for the insertion of a random string in the new
-name. By default, it returns a random string of 10 letters but the output length
-and character set can be customised through the following syntax
-`{{<number>r_<characters>}}`. If the number is omitted, it defaults to `10`.
-
-For example:
-
-- `{r}`: Returns a random string of 10 letters.
-- `{5r}`: Returns a random string of 5 letters.
-- `{15r_d}`: This returns a random string composed of 15 digits. The `_d` is a
-  shorthand for digits `0-9`.
-- `{8r_ld}`: Returns a random string composed of letters and digits (`_ld` is
-  shorthand for letters `a-z` and digits `0-9`).
-- `{r<abcdefgh>}`: Returns a random string of 10 characters composed only of
-  `abcdefgh`.
-
-```bash
-f2 -f 'go' -r '{15r_ld}' -e
-+--------+---------------------+--------+
-| INPUT  |       OUTPUT        | STATUS |
-+--------+---------------------+--------+
-| go.mod | yuye4fwb76pk0pa.mod | ok     |
-| go.sum | 3qshovztgiwoszz.sum | ok     |
-+--------+---------------------+--------+
-```
-
-Note that the random string you see in the preview is not going to match what is
-committed to the filesystem as it will be generated all over again when the
-operation is executed.
-
-## 6. File hashes
+## 5. File hashes
 
 F2 supports the use of file hashes in the replacement string using
 `{hash.<function>}` where `<function>` is `md5`, `sha256`, `sha1`, or `sha512`.
@@ -340,7 +308,7 @@ f2 -f '^(1|2)\.mkv' -r '{hash.md5}{ext}'
 └──────────────────────────────────────────────────────────┘
 ```
 
-## 7. Exiftool variables
+## 6. Exiftool variables
 
 Besides the built-in variables above, F2 also integrates with
 [exiftool](https://exiftool.org/), a popular program for reading and writing
@@ -434,7 +402,7 @@ or backward slash, it will be replaced with an underscore as slashes have a
 special meaning when used in the replacement string. So if the tag value is
 `application/epub.zip`, it will be outputted as `application_epub+zip`.
 
-## 8. String transformation
+## 7. String transformation
 
 F2 provides options for transforming file names in a variety of ways. For
 example, you can convert characters in a file name to uppercase or lowercase, or
