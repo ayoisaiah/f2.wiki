@@ -238,6 +238,9 @@ f2 -r '{x.model}-{x.fl}mm-ISO{x.iso}-{x.make}-{f}{ext}'
 └────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
+If you need more than what the built-in exif variables can do, see the
+[integration with Exiftool below](#6-exiftool-variables).
+
 ## ID3 variables
 
 ID3 attributes from audio formats such as MP3, FLAC, OGG, M4A, ACC e.t.c can be
